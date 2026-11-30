@@ -9,9 +9,20 @@
   <em>* Equal contribution · † Corresponding author</em>
 </p>
 
-[Project page](https://sihang-ok.github.io/RSPrune/) · [Installation](#installation) · [Demo](#demo) · [Evaluation](#evaluation) · [Citation](#citation)
+[Project page](https://sihang-ok.github.io/RSPrune/) · [Abstract](#abstract) · [Installation](#installation) · [Demo](#demo) · [Evaluation](#evaluation) · [Citation](#citation)
+
+## Abstract
+
+Processing ultra-high-resolution remote sensing images with multimodal large language models is expensive because these images produce long visual token sequences. Pruning at an intermediate vision block can save encoder computation if the retained groups preserve the evidence needed by later blocks. A layer-wise group-removal study shows that text–vision relevance can overlook groups that influence question-relevant readouts, and that the relative removal sensitivity of visual groups remains consistent across intermediate layers.
+
+**RSPrune** is a training-free method that simulates group removal to estimate query-conditioned removal sensitivity. It combines semantic relevance, removal sensitivity, and spatial coverage to select a fixed budget of groups in a single pruning step. Across XLRS-Bench, LRS-VQA, and MME-RealWorld-RS, RSPrune raises the three-dataset average from **41.6% to 47.1%** in the paper's benchmark comparison. On XLRS-Bench at **80% visual token pruning**, it improves accuracy from **50.38% to 50.79%**, speeds up inference by **6.43×**, and reduces FLOPs by **55.8%** relative to Qwen3-VL-8B.
 
 ## Overview
+
+<p align="center">
+  <a href="docs/assets/motivation.webp"><img src="docs/assets/motivation.webp" width="920" alt="Motivation for pruning inside the vision encoder. Existing pipelines prune after encoding, while RSPrune retains selected groups within the encoder."></a><br>
+  <em>Figure 1. Motivation for pruning visual tokens within the vision encoder.</em>
+</p>
 
 RSPrune is a training-free method for visual question answering on ultra-high-resolution remote sensing images. It uses text–vision similarity to select question-relevant queries, scores visual groups by how their simulated removal changes attention readouts, and retains a fixed budget of groups with Spatial Evidence Coverage (SEC). In the default setup, block 18 runs on the full visual sequence and the later blocks process the groups retained after block 18.
 

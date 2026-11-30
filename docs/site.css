@@ -92,6 +92,7 @@ h3 { font-size: clamp(1.3rem, 2.5vw, 1.7rem); line-height: 1.24; letter-spacing:
 .abstract-section { max-width: 53rem; }
 .abstract-section h2 { margin-bottom: 1.35rem; }
 .pilot-section { background: #edf5fe; border-block: 1px solid var(--line); }
+.pilot-figure { margin-top: 1.25rem; }
 .pilot-findings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.7rem; }
 .pilot-findings > div { padding-top: 1rem; border-top: 2px solid #78a8d6; }
 .pilot-findings p { margin-top: .55rem; color: var(--muted); }
@@ -108,6 +109,25 @@ h3 { font-size: clamp(1.3rem, 2.5vw, 1.7rem); line-height: 1.24; letter-spacing:
 }
 .method-steps li { padding-top: 1rem; border-top: 2px solid #78a8d6; }
 .method-steps p { margin-top: .55rem; color: var(--muted); }
+.benchmark-section { background: #fff; border-top: 1px solid var(--line); }
+.matrix-summary { color: var(--ink); font-size: clamp(1.05rem, 2vw, 1.2rem); }
+.matrix-note { margin: .45rem 0 1rem; color: var(--muted); }
+.benchmark-matrix { min-width: 70rem; border-collapse: separate; border-spacing: 0; font-size: .88rem; }
+.benchmark-matrix th, .benchmark-matrix td { padding: .55rem .45rem; border-bottom: 1px solid var(--line); }
+.benchmark-matrix tr > :first-child { padding-left: .75rem; }
+.benchmark-matrix thead th { text-align: center; }
+.benchmark-matrix .matrix-method, .benchmark-matrix tbody th[scope="row"] {
+  position: sticky; left: 0; text-align: left; min-width: 8.2rem; background: #fff;
+  border-right: 1px solid var(--line);
+}
+.benchmark-matrix .matrix-method { background: #f0f6fd; z-index: 1; }
+.benchmark-matrix .matrix-group th { background: #f4f7fb; color: #39577b; font-weight: 650; }
+.benchmark-matrix .result-highlight th { background: #e5f2ff; }
+.score-best { background: #c6e4ff; color: #173853; font-weight: 720; }
+.score-second { background: #e7f2ff; color: #254a7c; }
+.matrix-legend { display: flex; flex-wrap: wrap; gap: .38rem 1rem; margin-top: .75rem; color: var(--muted); font-size: .88rem; }
+.matrix-legend span { display: inline-flex; gap: .4rem; align-items: center; }
+.matrix-legend i { width: .8rem; height: .8rem; border: 1px solid #a8bed8; border-radius: .2rem; }
 .results-section { background: #fff; border-block: 1px solid var(--line); }
 .comparison-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.15rem; margin-bottom: 1rem; }
 .comparison-heading p, .comparison-note { color: var(--muted); margin-top: .5rem; }

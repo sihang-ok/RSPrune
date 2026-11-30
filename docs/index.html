@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://sihang-ok.github.io/RSPrune/assets/method.webp">
   <link rel="canonical" href="https://sihang-ok.github.io/RSPrune/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css?v=pruning-comparison">
+  <link rel="stylesheet" href="site.css?v=paper-benchmarks">
   <script defer src="site.js?v=pruning-comparison"></script>
   <title>RSPrune · Visual Token Pruning for Remote Sensing</title>
 </head>
@@ -24,7 +24,7 @@
         <a href="#abstract">Abstract</a>
         <a href="#pilot">Pilot study</a>
         <a href="#method">Method</a>
-        <a href="#results">Results</a>
+        <a href="#benchmarks">Results</a>
         <a href="#citation">Citation</a>
       </nav>
       <a class="header-code" href="https://github.com/sihang-ok/RSPrune">GitHub</a>
@@ -84,11 +84,14 @@
       <div class="wrap section">
         <div class="section-head">
           <h2 id="pilot-heading">Pilot study</h2>
-          <a class="text-link" href="assets/pilot-results.webp" target="_blank" rel="noopener">Open full-resolution figure</a>
         </div>
         <figure class="paper-figure">
+          <img src="assets/pilot-layer-removal.webp" width="4500" height="1516" alt="Satellite scene and layer-wise maps comparing attention, text–vision similarity, and removal sensitivity. At right, the paper compares the effects of removing groups with high and low removal sensitivity." loading="lazy" decoding="async">
+          <figcaption><strong>Figure 2. Layer-wise group-removal analysis.</strong> The mapped responses show spatial evidence of downstream influence beyond direct text–vision relevance. <a class="text-link" href="assets/pilot-layer-removal.webp" target="_blank" rel="noopener">Open Figure 2 at full resolution</a></figcaption>
+        </figure>
+        <figure class="paper-figure pilot-figure">
           <img src="assets/pilot-results.webp" width="4500" height="2163" alt="Left, a scatter plot comparing text–vision similarity and removal-sensitivity ranks. Right, a heatmap tracking removal-sensitivity ranks across ViT blocks 12 to 20." loading="lazy" decoding="async">
-          <figcaption>The scatter plot compares the two ranking criteria. The heatmap tracks removal-sensitivity rankings across ViT blocks 12–20 using block 12 as the reference.</figcaption>
+          <figcaption><strong>Figure 3. Rank correlation and consistency.</strong> The scatter plot compares the two ranking criteria. The heatmap tracks removal-sensitivity rankings across ViT blocks 12–20 using block 12 as the reference. <a class="text-link" href="assets/pilot-results.webp" target="_blank" rel="noopener">Open Figure 3 at full resolution</a></figcaption>
         </figure>
         <div class="pilot-findings" aria-label="Pilot study conclusions">
           <div><h3>Relevance and influence diverge</h3><p>Text–vision similarity correlates weakly with removal sensitivity (Spearman ρ = 0.136). In the pilot example, removing a weakly aligned but highly sensitive group changes subsequent attention more than removing a strongly aligned group with low sensitivity.</p></div>
@@ -111,6 +114,59 @@
           <li><h3>Removal sensitivity</h3><p>Hold the queries fixed and simulate excluding a candidate source group. Score how much the attention readouts change.</p></li>
           <li><h3>Spatial evidence coverage</h3><p>Greedily select a fixed number of groups using direct relevance and the added coverage of nearby removal-sensitive evidence.</p></li>
         </ol>
+      </div>
+    </section>
+    <section class="benchmark-section" id="benchmarks" aria-labelledby="benchmarks-heading">
+      <div class="wrap section">
+        <div class="section-head">
+          <div><p class="section-label">Table 1</p><h2 id="benchmarks-heading">Benchmark results</h2></div>
+          <a class="text-link" href="#results">Compare pruning at matched ratios</a>
+        </div>
+        <p class="matrix-summary">RSPrune reaches <strong>47.1%</strong> average accuracy across the three benchmarks, <strong>2.9 percentage points</strong> above ZoomSearch in this comparison.</p>
+        <p class="matrix-note" id="matrix-note">Accuracy is in percent. RSPrune uses 80% pruning for XLRS-Bench and LRS-VQA, and 70% for MME-RealWorld-RS. Scroll the table to see all metrics.</p>
+        <div class="table-scroll matrix-scroll" tabindex="0" role="region" aria-label="Table 1 benchmark results" aria-describedby="matrix-note">
+          <table class="benchmark-matrix">
+            <caption class="sr-only">Paper Table 1, model accuracy and efficiency across three benchmarks</caption>
+            <colgroup span="1"></colgroup><colgroup span="3"></colgroup><colgroup span="4"></colgroup><colgroup span="4"></colgroup><colgroup span="1"></colgroup><colgroup span="2"></colgroup>
+            <thead>
+              <tr><th class="matrix-method" scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="3">XLRS-Bench</th><th scope="colgroup" colspan="4">LRS-VQA</th><th scope="colgroup" colspan="4">MME-RealWorld-RS</th><th scope="colgroup">3 datasets</th><th scope="colgroup" colspan="2">Efficiency</th></tr>
+              <tr><th scope="col">Perception</th><th scope="col">Reasoning</th><th scope="col">Avg.</th><th scope="col">FAIR</th><th scope="col">Bridge</th><th scope="col">STAR</th><th scope="col">Avg.</th><th scope="col">Position</th><th scope="col">Color</th><th scope="col">Count</th><th scope="col">Avg.</th><th scope="col">Avg.</th><th scope="col">Time (s)</th><th scope="col">TFLOPs</th></tr>
+            </thead>
+            <tbody>
+              <tr class="matrix-group"><th scope="rowgroup" colspan="15">Closed-source MLLMs</th></tr>
+              <tr><th scope="row">Claude 3.7 Sonnet</th><td>36.0</td><td>47.6</td><td>40.5</td><td>25.7</td><td>29.5</td><td>30.1</td><td>28.4</td><td>56.6</td><td>52.1</td><td>28.5</td><td>45.7</td><td>38.2</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">GPT-4o</th><td>24.4</td><td>45.2</td><td>32.4</td><td>22.2</td><td>31.8</td><td>27.4</td><td>27.1</td><td>60.6</td><td>60.3</td><td>34.3</td><td>51.7</td><td>37.1</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">Gemini 2.5 Pro</th><td>41.9</td><td>47.5</td><td>44.1</td><td>28.9</td><td>31.2</td><td>32.7</td><td>30.9</td><td>28.9</td><td>31.2</td><td>32.7</td><td>30.9</td><td>35.3</td><td>—</td><td>—</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="matrix-group"><th scope="rowgroup" colspan="15">Open-weight MLLMs</th></tr>
+              <tr><th scope="row">LLaVA-OV-7B</th><td>37.7</td><td>52.5</td><td>43.4</td><td>20.6</td><td class="score-second">35.1</td><td>26.1</td><td>27.3</td><td>64.8</td><td class="score-second">61.4</td><td>33.8</td><td>53.3</td><td>41.3</td><td>4.3</td><td>141.3</td></tr>
+              <tr><th scope="row">InternVL3-8B</th><td>40.8</td><td>53.3</td><td>45.6</td><td>24.8</td><td>33.4</td><td>29.3</td><td>29.2</td><td>24.8</td><td>33.4</td><td>29.3</td><td>29.2</td><td>34.7</td><td>1.7</td><td>53.4</td></tr>
+              <tr><th scope="row">Qwen2.5-VL-7B</th><td>45.7</td><td>50.1</td><td>47.4</td><td>23.9</td><td>34.2</td><td>30.2</td><td>29.4</td><td>55.9</td><td>48.5</td><td>18.6</td><td>41.0</td><td>39.3</td><td>2.6</td><td>117.8</td></tr>
+              <tr><th scope="row">Qwen3-VL-8B</th><td class="score-second">45.9</td><td>57.6</td><td>50.4</td><td class="score-best">29.7</td><td>32.8</td><td class="score-best">35.0</td><td class="score-second">32.5</td><td>48.1</td><td>21.4</td><td class="score-best">56.4</td><td>41.9</td><td>41.6</td><td>3.2</td><td>102.3</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="matrix-group"><th scope="rowgroup" colspan="15">Remote Sensing MLLMs</th></tr>
+              <tr><th scope="row">GeoChat</th><td>21.0</td><td>26.2</td><td>22.9</td><td>20.2</td><td>24.5</td><td>13.8</td><td>19.5</td><td>25.1</td><td>23.1</td><td>15.7</td><td>21.3</td><td>21.2</td><td>1.4</td><td>20.7</td></tr>
+              <tr><th scope="row">EarthDial</th><td>31.2</td><td>54.9</td><td>40.3</td><td>15.3</td><td>25.8</td><td>19.6</td><td>19.2</td><td>42.6</td><td>26.5</td><td>25.9</td><td>31.7</td><td>30.4</td><td class="score-second">1.4</td><td class="score-second">10.8</td></tr>
+              <tr><th scope="row">VHM</th><td>27.0</td><td>42.1</td><td>32.8</td><td>24.3</td><td>27.5</td><td>28.3</td><td>26.7</td><td>35.2</td><td>20.3</td><td>16.8</td><td>24.1</td><td>27.9</td><td>2.3</td><td class="score-best">9.8</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="matrix-group"><th scope="rowgroup" colspan="15">Ultra-HR token compression</th></tr>
+              <tr><th scope="row">GeoLLaVA-8K</th><td>44.5</td><td class="score-best">62.6</td><td class="score-best">51.5</td><td>21.8</td><td>29.2</td><td>26.4</td><td>25.8</td><td>34.9</td><td>27.9</td><td>22.3</td><td>28.4</td><td>35.2</td><td>1.6</td><td>54.4</td></tr>
+              <tr><th scope="row">UHR-BAT</th><td>43.4</td><td>56.9</td><td>48.6</td><td>16.6</td><td>23.5</td><td>20.0</td><td>20.0</td><td>44.0</td><td>42.0</td><td>14.0</td><td>33.3</td><td>34.0</td><td>419.7</td><td>863.2</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="matrix-group"><th scope="rowgroup" colspan="15">Other ultra-HR methods</th></tr>
+              <tr><th scope="row">ZoomSearch</th><td>44.8</td><td>53.1</td><td>48.0</td><td>25.9</td><td>31.2</td><td>33.5</td><td>30.2</td><td class="score-second">67.1</td><td>46.8</td><td class="score-second">52.0</td><td class="score-second">54.4</td><td class="score-second">44.2</td><td>15.3</td><td>1033.1</td></tr>
+              <tr><th scope="row">ZoomEarth</th><td>33.6</td><td>48.3</td><td>39.2</td><td>20.0</td><td>23.2</td><td>21.6</td><td>21.6</td><td>46.6</td><td>41.9</td><td>27.6</td><td>38.7</td><td>33.2</td><td>22.3</td><td>17.1</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="result-highlight"><th scope="row">RSPrune</th><td class="score-best">46.0</td><td class="score-second">58.5</td><td class="score-second">50.8</td><td class="score-second">29.1</td><td class="score-best">37.9</td><td class="score-second">34.0</td><td class="score-best">33.7</td><td class="score-best">75.7</td><td class="score-best">66.1</td><td>29.1</td><td class="score-best">56.9</td><td class="score-best">47.1</td><td class="score-best">0.5</td><td>45.2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="matrix-legend"><span><i class="score-best" aria-hidden="true"></i> Best</span><span><i class="score-second" aria-hidden="true"></i> Second best</span><span>Lower time and TFLOPs indicate better efficiency.</span></p>
       </div>
     </section>
     <section class="results-section" id="results" aria-labelledby="results-heading">
