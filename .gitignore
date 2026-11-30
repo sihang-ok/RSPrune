@@ -1,0 +1,22 @@
+# Local files and Python environments
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.cache/
+.env
+.env.*
+!.env.example
+
+# Benchmarks, model weights, and evaluation outputs
+/data/
+/datasets/
+/checkpoints/
+/weights/
+/outputs/
+*.safetensors
+*.pt
+*.pth
