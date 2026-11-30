@@ -1,30 +1,42 @@
-const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+const baseline = document.getElementById('baseline-method');
+const baselineHeading = document.getElementById('baseline-heading');
+const baselineImages = [
+  { kind: 'tokens', description: 'retained visual tokens' },
+  { kind: 'attention', description: 'attention map' },
+].map(({ kind, description }) => ({
+  kind,
+  description,
+  image: document.getElementById('baseline-' + kind),
+  link: document.getElementById('baseline-' + kind + '-link'),
+}));
 
-function selectTab(activeTab) {
-  for (const tab of tabs) {
-    const isActive = tab === activeTab;
-    tab.setAttribute('aria-selected', String(isActive));
-    tab.tabIndex = isActive ? 0 : -1;
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = !isActive;
+function updateBaseline() {
+  const name = baseline.selectedOptions[0].textContent;
+  baselineHeading.textContent = name;
+  for (const { kind, description, image, link } of baselineImages) {
+    const path = 'assets/' + baseline.value + '-' + kind + '.webp';
+    image.src = path;
+    image.alt = name + ' ' + description + ' at 90% pruning.';
+    link.href = path;
   }
 }
 
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectTab(tab));
-  tab.addEventListener('keydown', (event) => {
-    const targets = {
-      ArrowRight: (index + 1) % tabs.length,
-      ArrowLeft: (index + tabs.length - 1) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1,
-    };
-    if (!(event.key in targets)) return;
-    event.preventDefault();
-    const nextTab = tabs[targets[event.key]];
-    selectTab(nextTab);
-    nextTab.focus();
-  });
-});
+const ratio = document.getElementById('benchmark-ratio');
+const budgetGroups = document.querySelectorAll('tbody[data-budget]');
+const benchmarkCaption = document.getElementById('benchmark-caption');
+
+function updateBenchmark() {
+  for (const group of budgetGroups) {
+    group.hidden = group.dataset.budget !== ratio.value;
+  }
+  benchmarkCaption.textContent = 'Accuracy and efficiency at ' + ratio.value
+    + '% pruning and for the unpruned baseline';
+}
+
+baseline.addEventListener('change', updateBaseline);
+ratio.addEventListener('change', updateBenchmark);
+updateBaseline();
+updateBenchmark();
 
 const copyButton = document.querySelector('.copy-button');
 if (navigator.clipboard) {
