@@ -9,7 +9,7 @@
   <em>* Equal contribution · † Corresponding author</em>
 </p>
 
-[Installation](#installation) · [Demo](#demo) · [Evaluation](#evaluation) · [Citation](#citation)
+[Project page](https://sihang-ok.github.io/RSPrune/) · [Installation](#installation) · [Demo](#demo) · [Evaluation](#evaluation) · [Citation](#citation)
 
 ## Overview
 
