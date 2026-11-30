@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="RSPrune · Visual Token Pruning for Remote Sensing">
   <meta property="og:description" content="Removal-sensitivity-guided pruning for ultra-high-resolution remote sensing MLLMs.">
-  <meta property="og:image" content="https://sihang-ok.github.io/RSPrune/assets/method.webp">
+  <meta property="og:image" content="https://sihang-ok.github.io/RSPrune/assets/method.webp?v=updated-workflow">
   <link rel="canonical" href="https://sihang-ok.github.io/RSPrune/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css?v=paper-benchmarks">
@@ -76,8 +76,8 @@
     <section class="wrap section abstract-section" id="abstract" aria-labelledby="abstract-heading">
       <h2 id="abstract-heading">Abstract</h2>
       <div class="prose">
-        <p>Processing ultra-high-resolution remote sensing images with multimodal large language models is computationally expensive because of the long visual token sequences. Most token pruning methods operate after visual encoding, leaving the vision encoder cost largely intact. Intermediate-layer pruning can save encoder computation, provided the retained groups preserve evidence needed by later blocks. Our group-removal study shows that text–vision relevance can overlook influential groups and that removal-sensitivity rankings remain consistent across intermediate ViT layers.</p>
-        <p>We propose <strong>RSPrune</strong>, a training-free method that estimates the influence of each group by simulating its removal while holding question-relevant queries fixed. A spatially constrained coverage objective combines semantic relevance and removal sensitivity to select a fixed number of groups in a single pruning step. We evaluate RSPrune on XLRS-Bench, LRS-VQA, and MME-RealWorld-RS. On XLRS-Bench, pruning 80% of the visual tokens improves accuracy from 50.38% to 50.79%, delivers a 6.43× inference speedup, and reduces FLOPs by 55.8% relative to the unpruned Qwen3-VL-8B.</p>
+        <p>Processing ultra-high-resolution remote sensing images with multimodal large language models incurs substantial computational overhead due to long visual token sequences. To mitigate this overhead, recent methods employ visual token pruning to discard less relevant tokens before multimodal reasoning. However, existing pruning methods typically operate after visual encoding, leaving the encoder overhead largely unchanged. Pruning at intermediate layers offers a way to reduce this cost, but requires carefully selecting visual groups to avoid disrupting subsequent feature interactions. To investigate this challenge, we conduct a layer-wise group-removal analysis and uncover three key observations: (1) text–vision relevance alone can overlook visual groups whose removal substantially affects subsequent feature encoding; (2) these removal-sensitive groups often correspond to important task-relevant visual regions; and (3) their relative removal sensitivity exhibits strong consistency across layers.</p>
+        <p>Motivated by these observations, we propose <strong>RSPrune</strong>, a training-free, <strong>R</strong>emoval-<strong>S</strong>ensitivity-guided visual token pruning method that performs a single pruning operation at an intermediate ViT layer. Specifically, it simulates group removal to estimate query-conditioned removal sensitivity, which then guides token selection. We further formulate fixed-budget selection as a spatially constrained evidence coverage problem, jointly preserving semantic relevance and removal-sensitive contextual information. Experiments on three datasets demonstrate that RSPrune reduces visual tokens by 80% while improving average accuracy from 41.6% to 47.1%, achieving a 6.43× inference speedup and reducing FLOPs by 55.8% relative to the Qwen3-VL-8B baseline.</p>
       </div>
     </section>
     <section class="pilot-section" id="pilot" aria-labelledby="pilot-heading">
@@ -103,10 +103,10 @@
       <div class="wrap section">
         <div class="section-head">
           <div><p class="section-label">Method</p><h2>From question relevance to token selection</h2></div>
-          <a class="text-link" href="assets/method.webp" target="_blank" rel="noopener">Open full-resolution figure</a>
+          <a class="text-link" href="assets/method.webp?v=updated-workflow" target="_blank" rel="noopener">Open full-resolution figure</a>
         </div>
         <figure class="paper-figure">
-          <img src="assets/method.webp" width="4500" height="1622" alt="Paper diagram of the RSPrune pipeline, showing relevance, simulated group removal, and spatial evidence coverage." loading="lazy" decoding="async">
+          <img src="assets/method.webp?v=updated-workflow" width="4500" height="1622" alt="Paper diagram of the RSPrune pipeline, showing relevance, simulated group removal, and spatial evidence coverage." loading="lazy" decoding="async">
           <figcaption>RSPrune scores groups using features from block ℓ and attention projections from block ℓ+1. Block ℓ+1 processes the full sequence before the selected groups continue through the remaining vision blocks.</figcaption>
         </figure>
         <ol class="method-steps">

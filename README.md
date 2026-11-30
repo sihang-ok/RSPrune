@@ -13,9 +13,9 @@
 
 ## Abstract
 
-Processing ultra-high-resolution remote sensing images with multimodal large language models is expensive because these images produce long visual token sequences. Pruning at an intermediate vision block can save encoder computation if the retained groups preserve the evidence needed by later blocks. A layer-wise group-removal study shows that text–vision relevance can overlook groups that influence question-relevant readouts, and that the relative removal sensitivity of visual groups remains consistent across intermediate layers.
+Processing ultra-high-resolution remote sensing images with multimodal large language models incurs substantial computational overhead due to long visual token sequences. To mitigate this overhead, recent methods employ visual token pruning to discard less relevant tokens before multimodal reasoning. However, existing pruning methods typically operate after visual encoding, leaving the encoder overhead largely unchanged. Pruning at intermediate layers offers a way to reduce this cost, but requires carefully selecting visual groups to avoid disrupting subsequent feature interactions. To investigate this challenge, we conduct a layer-wise group-removal analysis and uncover three key observations: (1) text–vision relevance alone can overlook visual groups whose removal substantially affects subsequent feature encoding; (2) these removal-sensitive groups often correspond to important task-relevant visual regions; and (3) their relative removal sensitivity exhibits strong consistency across layers.
 
-**RSPrune** is a training-free method that simulates group removal to estimate query-conditioned removal sensitivity. It combines semantic relevance, removal sensitivity, and spatial coverage to select a fixed budget of groups in a single pruning step. Across XLRS-Bench, LRS-VQA, and MME-RealWorld-RS, RSPrune raises the three-dataset average from **41.6% to 47.1%** in the paper's benchmark comparison. On XLRS-Bench at **80% visual token pruning**, it improves accuracy from **50.38% to 50.79%**, speeds up inference by **6.43×**, and reduces FLOPs by **55.8%** relative to Qwen3-VL-8B.
+Motivated by these observations, we propose **RSPrune**, a training-free, **R**emoval-**S**ensitivity-guided visual token pruning method that performs a single pruning operation at an intermediate ViT layer. Specifically, it simulates group removal to estimate query-conditioned removal sensitivity, which then guides token selection. We further formulate fixed-budget selection as a spatially constrained evidence coverage problem, jointly preserving semantic relevance and removal-sensitive contextual information. Experiments on three datasets demonstrate that RSPrune reduces visual tokens by 80% while improving average accuracy from 41.6% to 47.1%, achieving a 6.43× inference speedup and reducing FLOPs by 55.8% relative to the Qwen3-VL-8B baseline.
 
 ## Overview
 
@@ -27,6 +27,13 @@ Processing ultra-high-resolution remote sensing images with multimodal large lan
 RSPrune is a training-free method for visual question answering on ultra-high-resolution remote sensing images. It uses text–vision similarity to select question-relevant queries, scores visual groups by how their simulated removal changes attention readouts, and retains a fixed budget of groups with Spatial Evidence Coverage (SEC). In the default setup, block 18 runs on the full visual sequence and the later blocks process the groups retained after block 18.
 
 This repository includes CUDA inference and evaluation for RSPrune and the unpruned dense Qwen3-VL baseline.
+
+
+### Method workflow
+
+<p align="center">
+  <a href="docs/assets/method.webp"><img src="docs/assets/method.webp" width="920" alt="RSPrune workflow showing semantic relevance, query-conditioned removal sensitivity, and spatial evidence coverage."></a>
+</p>
 
 ## Installation
 
