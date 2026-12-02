@@ -11,13 +11,16 @@
   <meta property="og:image" content="https://sihang-ok.github.io/RSPrune/assets/method.webp?v=updated-workflow">
   <link rel="canonical" href="https://sihang-ok.github.io/RSPrune/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css?v=section-navigation">
-  <script defer src="site.js?v=section-navigation"></script>
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=research-typography">
+  <script defer src="site.js?v=research-typography"></script>
   <title>RSPrune · Visual Token Pruning for Remote Sensing</title>
 </head>
 <body id="top">
+  <div class="page-glow" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
     <div class="wrap header-inner">
       <a class="brand" href="#top"><img src="assets/mark.svg" width="28" height="28" alt=""> RSPrune</a>
       <a class="header-code" href="https://github.com/sihang-ok/RSPrune">GitHub</a>
@@ -52,7 +55,7 @@
     <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="paper-title">
         <div class="wrap">
-          <h1 id="paper-title"><strong>RSPrune:</strong> Removal-Sensitivity-Guided Visual Token Pruning for Ultra-High-Resolution Remote Sensing MLLMs</h1>
+          <h1 id="paper-title"><strong>RSPrune<span class="sr-only">:</span></strong> <span class="title-description">Removal-Sensitivity-Guided Visual Token Pruning for Ultra-High-Resolution Remote Sensing MLLMs</span></h1>
           <p class="authors">
             <span><a href="https://openreview.net/profile?id=~Sihang_Zhao2">Sihang Zhao</a><sup>1,*</sup></span>
             <span><a href="https://openreview.net/profile?id=~Chengjie_Jiang3">Chengjie Jiang</a><sup>2,*</sup></span>
@@ -181,13 +184,14 @@
           <section class="experiment-block" id="qualitative" tabindex="-1" aria-labelledby="qualitative-heading">
             <div class="comparison-heading">
               <div><h3 id="qualitative-heading">Qualitative comparison at 90% pruning</h3><p>Can the open space in the center of this dense urban scene become a public park?</p></div>
-              <label class="select-field" for="baseline-method">Conventional method
-                <select id="baseline-method">
-                  <option value="visionzip">VisionZip</option>
-                  <option value="zoo-prune">ZOO-Prune</option>
-                  <option value="divprune">DivPrune</option>
-                </select>
-              </label>
+              <fieldset class="segmented-control" id="baseline-method">
+                <legend>Conventional method</legend>
+                <div class="segmented-options">
+                  <label><input type="radio" name="baseline" value="visionzip" checked><span>VisionZip</span></label>
+                  <label><input type="radio" name="baseline" value="zoo-prune"><span>ZOO-Prune</span></label>
+                  <label><input type="radio" name="baseline" value="divprune"><span>DivPrune</span></label>
+                </div>
+              </fieldset>
             </div>
             <div class="comparison-grid">
               <article class="comparison-card" aria-labelledby="baseline-heading">
@@ -241,13 +245,14 @@
           <section class="experiment-block" id="quantitative" tabindex="-1" aria-labelledby="quantitative-heading">
             <div class="comparison-heading">
               <div><h3 id="quantitative-heading">Quantitative comparison</h3><p>All pruning methods use the same Qwen3-VL-8B backbone. The unpruned model is shown as a reference.</p></div>
-              <label class="select-field" for="benchmark-ratio">Tokens pruned
-                <select id="benchmark-ratio">
-                  <option value="70">70%</option>
-                  <option value="80" selected>80%</option>
-                  <option value="90">90%</option>
-                </select>
-              </label>
+              <fieldset class="segmented-control" id="benchmark-ratio">
+                <legend>Tokens pruned</legend>
+                <div class="segmented-options">
+                  <label><input type="radio" name="ratio" value="70"><span>70%</span></label>
+                  <label><input type="radio" name="ratio" value="80" checked><span>80%</span></label>
+                  <label><input type="radio" name="ratio" value="90"><span>90%</span></label>
+                </div>
+              </fieldset>
             </div>
             <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark results table">
               <table>
@@ -294,6 +299,14 @@
       </section>
     </main>
   </div>
+  <dialog class="figure-dialog" aria-labelledby="figure-dialog-title">
+    <div class="figure-dialog-toolbar">
+      <h2 id="figure-dialog-title">Figure preview</h2>
+      <a class="text-link" target="_blank" rel="noopener">Open original</a>
+      <button class="button" type="button">Close</button>
+    </div>
+    <img alt="">
+  </dialog>
   <footer><div class="wrap footer-inner"><a class="brand" href="#top"><img src="assets/mark.svg" width="25" height="25" alt=""> RSPrune</a><a href="https://github.com/sihang-ok/RSPrune">Source code</a></div></footer>
 </body>
 </html>

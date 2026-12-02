@@ -3,6 +3,7 @@ const disclosure = contents.querySelector('details');
 const contentsCurrent = contents.querySelector('.contents-current');
 const compactContents = window.matchMedia('(max-width: 940px)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const readingProgress = document.querySelector('.reading-progress span');
 const sectionLinks = Array.from(contents.querySelectorAll('a[href^="#"]'), (link) => ({
   link,
   section: document.getElementById(link.hash.slice(1)),
@@ -14,6 +15,9 @@ function updateCurrentSection() {
   frame = null;
   const anchorOffset = parseFloat(getComputedStyle(sectionLinks[0].section).scrollMarginTop);
   const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollRange > 0 ? Math.min(1, window.scrollY / scrollRange) : 0;
+  readingProgress.style.transform = 'scaleX(' + progress + ')';
   const readingLine = atBottom ? window.innerHeight * 0.6 : anchorOffset + 20;
   let nextLink = null;
   for (const { link, section } of sectionLinks) {
@@ -43,6 +47,7 @@ window.addEventListener('resize', scheduleSectionUpdate);
 window.addEventListener('scroll', scheduleSectionUpdate, { passive: true });
 window.addEventListener('hashchange', scheduleSectionUpdate);
 window.addEventListener('load', scheduleSectionUpdate);
+document.fonts?.ready.then(scheduleSectionUpdate);
 contents.addEventListener('click', (event) => {
   if (compactContents.matches && event.target.closest('a')) disclosure.open = false;
 });
@@ -53,15 +58,20 @@ contents.addEventListener('keydown', (event) => {
   }
 });
 
-if ('IntersectionObserver' in window) {
-  const headingObserver = new IntersectionObserver((entries, observer) => {
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  const contentObserver = new IntersectionObserver((entries, observer) => {
     for (const { isIntersecting, target } of entries) {
       if (!isIntersecting) continue;
       if (!reducedMotion.matches) target.classList.add('is-entering');
       observer.unobserve(target);
     }
-  }, { threshold: 0.2 });
-  document.querySelectorAll('.section-head').forEach((heading) => headingObserver.observe(heading));
+  }, { threshold: 0.06 });
+  const revealTargets = document.querySelectorAll(
+    '.section-head, .prose, .paper-figure, .pilot-findings, .method-steps, .table-scroll, .comparison-grid, .bib'
+  );
+  for (const target of revealTargets) {
+    if (target.getBoundingClientRect().top >= window.innerHeight) contentObserver.observe(target);
+  }
 }
 
 function animateComparison(element) {
@@ -82,10 +92,11 @@ const baselineImages = [
 }));
 
 function updateBaseline() {
-  const name = baseline.selectedOptions[0].textContent;
+  const selected = baseline.querySelector('input:checked');
+  const name = selected.nextElementSibling.textContent;
   baselineHeading.textContent = name;
   for (const { kind, description, image, link } of baselineImages) {
-    const path = 'assets/' + baseline.value + '-' + kind + '.webp';
+    const path = 'assets/' + selected.value + '-' + kind + '.webp';
     image.src = path;
     image.alt = name + ' ' + description + ' at 90% pruning.';
     link.href = path;
@@ -97,23 +108,51 @@ const budgetGroups = document.querySelectorAll('tbody[data-budget]');
 const benchmarkCaption = document.getElementById('benchmark-caption');
 
 function updateBenchmark() {
+  const selectedRatio = ratio.querySelector('input:checked').value;
   for (const group of budgetGroups) {
-    group.hidden = group.dataset.budget !== ratio.value;
+    group.hidden = group.dataset.budget !== selectedRatio;
   }
-  benchmarkCaption.textContent = 'Accuracy and efficiency at ' + ratio.value
+  benchmarkCaption.textContent = 'Accuracy and efficiency at ' + selectedRatio
     + '% pruning and for the unpruned baseline';
 }
 
-baseline.addEventListener('change', () => {
-  updateBaseline();
-  animateComparison(baselineHeading.parentElement.querySelector('.comparison-images'));
-});
+baseline.addEventListener('change', updateBaseline);
+for (const { image } of baselineImages) {
+  image.addEventListener('load', () => animateComparison(image));
+}
 ratio.addEventListener('change', () => {
   updateBenchmark();
   animateComparison(document.querySelector('tbody[data-budget]:not([hidden])'));
 });
 updateBaseline();
 updateBenchmark();
+
+const figureDialog = document.querySelector('.figure-dialog');
+if (figureDialog.showModal) {
+  const previewImage = figureDialog.querySelector('img');
+  const originalLink = figureDialog.querySelector('a');
+  for (const figure of document.querySelectorAll('.paper-figure')) {
+    const image = figure.querySelector('img');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button figure-zoom';
+    button.textContent = 'Enlarge';
+    button.setAttribute('aria-label', 'Enlarge ' + image.alt);
+    button.addEventListener('click', () => {
+      previewImage.src = image.currentSrc || image.src;
+      previewImage.alt = image.alt;
+      originalLink.href = previewImage.src;
+      figureDialog.showModal();
+    });
+    figure.querySelector('figcaption').append(button);
+  }
+  figureDialog.querySelector('button').addEventListener('click', () => figureDialog.close());
+  figureDialog.addEventListener('click', (event) => {
+    const bounds = figureDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right
+      || event.clientY < bounds.top || event.clientY > bounds.bottom) figureDialog.close();
+  });
+}
 
 const copyButton = document.querySelector('.copy-button');
 if (navigator.clipboard) {
