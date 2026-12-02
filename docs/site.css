@@ -29,6 +29,7 @@
   --line: #d9e4f2;
   --accent: #1b56a3;
   --accent-dark: #15417c;
+  --brand-gradient: linear-gradient(110deg, #2041a1 0%, #3269da 20%, #007e9e 36%, #2466d8 52%, #6650c4 70%, #246bb6 86%, #2041a1 100%);
   --content: 72rem;
   --page: 74rem;
   --reading: 46rem;
@@ -145,7 +146,17 @@ h1 {
   line-height: 1.24; letter-spacing: -.02em; font-weight: 400; text-wrap: balance;
   overflow-wrap: anywhere;
 }
-h1 strong { display: block; color: var(--accent); font-size: clamp(2.7rem, 5vw, 3.75rem); line-height: 1; letter-spacing: -.045em; font-weight: 650; }
+h1 strong {
+  display: block; width: fit-content; margin-inline: auto; color: var(--accent);
+  font-size: clamp(2.7rem, 5vw, 3.75rem); line-height: 1.08; letter-spacing: -.045em; font-weight: 650;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  h1 strong, .brand-name {
+    color: transparent; background-image: var(--brand-gradient);
+    background-size: 140% 100%; background-position: 30% center;
+    background-clip: text; -webkit-background-clip: text;
+  }
+}
 .title-description { display: block; margin-top: .85rem; }
 .authors, .affiliations, .credit, .hero-actions {
   display: flex; flex-wrap: wrap; justify-content: center; margin-inline: auto;
@@ -371,6 +382,7 @@ html:has(.figure-dialog[open]) { overflow: hidden; }
   main > section + section { margin-top: 1.2rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  h1 strong { animation: blue-spectrum 10s ease-in-out infinite alternate; }
   .contents { transition: opacity .3s ease, visibility .3s ease; }
   .contents a > span { transition: opacity .18s ease, transform .18s ease; }
   .contents a, .segmented-options span { transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
@@ -397,6 +409,10 @@ html:has(.figure-dialog[open]) { overflow: hidden; }
 @keyframes blue-drift {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(12vw, 10vh, 0); }
+}
+@keyframes blue-spectrum {
+  from { background-position: 0% center; }
+  to { background-position: 100% center; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
