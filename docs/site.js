@@ -18,7 +18,10 @@ function updateCurrentSection() {
   const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
   const progress = scrollRange > 0 ? Math.min(1, window.scrollY / scrollRange) : 0;
   readingProgress.style.transform = 'scaleX(' + progress + ')';
-  const readingLine = atBottom ? window.innerHeight * 0.6 : anchorOffset + 20;
+  const readingLine = atBottom
+    ? window.innerHeight * 0.6
+    : Math.max(anchorOffset + 20, Math.min(180, window.innerHeight * 0.2));
+  contents.toggleAttribute('data-visible', sectionLinks[0].section.getBoundingClientRect().top < window.innerHeight * 0.75);
   let nextLink = null;
   for (const { link, section } of sectionLinks) {
     if (section.getBoundingClientRect().top > readingLine) break;
@@ -126,6 +129,22 @@ ratio.addEventListener('change', () => {
 });
 updateBaseline();
 updateBenchmark();
+
+const evidenceView = document.getElementById('comparison-view');
+const evidenceFigures = document.querySelectorAll('[data-evidence]');
+
+function updateEvidenceView() {
+  const selectedView = evidenceView.querySelector('input:checked').value;
+  for (const figure of evidenceFigures) {
+    figure.hidden = figure.dataset.evidence !== selectedView;
+  }
+}
+
+evidenceView.addEventListener('change', () => {
+  updateEvidenceView();
+  animateComparison(document.querySelector('.comparison-grid'));
+});
+updateEvidenceView();
 
 const figureDialog = document.querySelector('.figure-dialog');
 if (figureDialog.showModal) {
