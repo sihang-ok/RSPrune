@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101d32">
+  <meta name="theme-color" content="#f4f8ff">
   <meta name="description" content="RSPrune is a training-free method for pruning visual tokens inside the vision encoder of remote sensing MLLMs.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="RSPrune · Visual Token Pruning for Remote Sensing">
@@ -11,13 +11,13 @@
   <meta property="og:image" content="https://sihang-ok.github.io/RSPrune/assets/method.webp?v=updated-workflow">
   <link rel="canonical" href="https://sihang-ok.github.io/RSPrune/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css?v=paper-benchmarks">
+  <link rel="stylesheet" href="site.css?v=academic-layout">
   <script defer src="site.js?v=pruning-comparison"></script>
   <title>RSPrune · Visual Token Pruning for Remote Sensing</title>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top"><img src="assets/mark.svg" width="28" height="28" alt=""> RSPrune</a>
       <nav aria-label="Project sections">
@@ -25,56 +25,48 @@
         <a href="#pilot">Pilot study</a>
         <a href="#method">Method</a>
         <a href="#benchmarks">Results</a>
+        <a href="#results">Comparisons</a>
         <a href="#citation">Citation</a>
       </nav>
       <a class="header-code" href="https://github.com/sihang-ok/RSPrune">GitHub</a>
     </div>
   </header>
   <main id="main">
-    <div class="hero">
-      <div class="wrap hero-layout">
-        <div class="hero-content">
-          <p class="hero-kicker">Ultra-high-resolution remote sensing</p>
-          <h1>RSPrune</h1>
-          <p class="paper-title">Removal-Sensitivity-Guided Visual Token Pruning for Ultra-High-Resolution Remote Sensing MLLMs</p>
-          <p class="authors">
-            <span>Sihang Zhao<sup>1,*</sup></span>
-            <span>Chengjie Jiang<sup>2,*</sup></span>
-            <span>Jing Li<sup>1,*</sup></span>
-            <span>Yunqi Zhou<sup>3</sup></span>
-            <span>Jiafeng Yan<sup>3</sup></span>
-            <span>Jonathan Li<sup>4,†</sup></span>
-          </p>
-          <p class="affiliations">
-            <span><sup>1</sup> East China Normal University</span>
-            <span><sup>2</sup> Tsinghua University</span>
-            <span><sup>3</sup> Central University of Finance and Economics</span>
-            <span><sup>4</sup> University of Waterloo</span>
-          </p>
-          <p class="credit"><span>* Equal contribution</span><span>† Corresponding author</span></p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="https://github.com/sihang-ok/RSPrune">View code</a>
-            <a class="button button-hero-secondary" href="#results">Compare pruning methods</a>
-          </div>
-        </div>
-        <figure class="hero-visual">
-          <img src="assets/scene.webp" width="1060" height="1060" alt="Satellite view of a densely built area bordered by more open land, drawn from the RSPrune pilot study." fetchpriority="high">
-          <figcaption><span>Satellite imagery from the pilot study</span></figcaption>
-        </figure>
-      </div>
-    </div>
-    <section class="benchmark-band" aria-label="XLRS-Bench results">
+    <section class="hero" aria-labelledby="paper-title">
       <div class="wrap">
-        <p class="benchmark-context">XLRS-Bench with Qwen3-VL-8B</p>
-        <dl class="metrics">
-          <div><dt>visual tokens pruned</dt><dd>80<span>%</span></dd></div>
-          <div><dt>inference speedup</dt><dd>6.43<span>×</span></dd></div>
-          <div><dt>fewer FLOPs</dt><dd>55.8<span>%</span></dd></div>
-        </dl>
+        <h1 id="paper-title"><strong>RSPrune:</strong> Removal-Sensitivity-Guided Visual Token Pruning for Ultra-High-Resolution Remote Sensing MLLMs</h1>
+        <p class="authors">
+          <span><a href="https://openreview.net/profile?id=~Sihang_Zhao2">Sihang Zhao</a><sup>1,*</sup></span>
+          <span><a href="https://openreview.net/profile?id=~Chengjie_Jiang3">Chengjie Jiang</a><sup>2,*</sup></span>
+          <span><a href="https://openreview.net/profile?id=~Jing_Li53">Jing Li</a><sup>1,*</sup></span>
+          <span><a href="https://openreview.net/profile?id=~Yunqi_Zhou1">Yunqi Zhou</a><sup>3</sup></span>
+          <span><a href="https://openreview.net/profile?id=~Jiafeng_Yan1">Jiafeng Yan</a><sup>3</sup></span>
+          <span><a href="https://openreview.net/profile?id=~Jonathan_Li2">Jonathan Li</a><sup>4,†</sup></span>
+        </p>
+        <p class="affiliations">
+          <span><sup>1</sup> East China Normal University</span>
+          <span><sup>2</sup> Tsinghua University</span>
+          <span><sup>3</sup> Central University of Finance and Economics</span>
+          <span><sup>4</sup> University of Waterloo</span>
+        </p>
+        <p class="credit"><span>* Equal contribution</span><span>† Corresponding author</span></p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/sihang-ok/RSPrune">View code</a>
+          <a class="button" href="#method">See the method</a>
+          <a class="button" href="#benchmarks">See results</a>
+        </div>
+        <div class="benchmark-band">
+          <p class="benchmark-context">XLRS-Bench with Qwen3-VL-8B</p>
+          <dl class="metrics">
+            <div><dt>visual tokens pruned</dt><dd>80<span>%</span></dd></div>
+            <div><dt>inference speedup</dt><dd>6.43<span>×</span></dd></div>
+            <div><dt>fewer FLOPs</dt><dd>55.8<span>%</span></dd></div>
+          </dl>
+        </div>
       </div>
     </section>
     <section class="wrap section abstract-section" id="abstract" aria-labelledby="abstract-heading">
-      <h2 id="abstract-heading">Abstract</h2>
+      <div class="section-head"><h2 id="abstract-heading">Abstract</h2></div>
       <div class="prose">
         <p>Processing ultra-high-resolution remote sensing images with multimodal large language models incurs substantial computational overhead due to long visual token sequences. To mitigate this overhead, recent methods employ visual token pruning to discard less relevant tokens before multimodal reasoning. However, existing pruning methods typically operate after visual encoding, leaving the encoder overhead largely unchanged. Pruning at intermediate layers offers a way to reduce this cost, but requires carefully selecting visual groups to avoid disrupting subsequent feature interactions. To investigate this challenge, we conduct a layer-wise group-removal analysis and uncover three key observations: (1) text–vision relevance alone can overlook visual groups whose removal substantially affects subsequent feature encoding; (2) these removal-sensitive groups often correspond to important task-relevant visual regions; and (3) their relative removal sensitivity exhibits strong consistency across layers.</p>
         <p>Motivated by these observations, we propose <strong>RSPrune</strong>, a training-free, <strong>R</strong>emoval-<strong>S</strong>ensitivity-guided visual token pruning method that performs a single pruning operation at an intermediate ViT layer. Specifically, it simulates group removal to estimate query-conditioned removal sensitivity, which then guides token selection. We further formulate fixed-budget selection as a spatially constrained evidence coverage problem, jointly preserving semantic relevance and removal-sensitive contextual information. Experiments on three datasets demonstrate that RSPrune reduces visual tokens by 80% while improving average accuracy from 41.6% to 47.1%, achieving a 6.43× inference speedup and reducing FLOPs by 55.8% relative to the Qwen3-VL-8B baseline.</p>
@@ -82,9 +74,7 @@
     </section>
     <section class="pilot-section" id="pilot" aria-labelledby="pilot-heading">
       <div class="wrap section">
-        <div class="section-head">
-          <h2 id="pilot-heading">Pilot study</h2>
-        </div>
+        <div class="section-head"><h2 id="pilot-heading">Pilot study</h2></div>
         <figure class="paper-figure">
           <img src="assets/pilot-layer-removal.webp" width="4500" height="1516" alt="Satellite scene and layer-wise maps comparing attention, text–vision similarity, and removal sensitivity. At right, the paper compares the effects of removing groups with high and low removal sensitivity." loading="lazy" decoding="async">
           <figcaption><strong>Figure 2. Layer-wise group-removal analysis.</strong> The mapped responses show spatial evidence of downstream influence beyond direct text–vision relevance. <a class="text-link" href="assets/pilot-layer-removal.webp" target="_blank" rel="noopener">Open Figure 2 at full resolution</a></figcaption>
@@ -99,15 +89,12 @@
         </div>
       </div>
     </section>
-    <section class="method-section" id="method">
+    <section class="method-section" id="method" aria-labelledby="method-heading">
       <div class="wrap section">
-        <div class="section-head">
-          <div><p class="section-label">Method</p><h2>From question relevance to token selection</h2></div>
-          <a class="text-link" href="assets/method.webp?v=updated-workflow" target="_blank" rel="noopener">Open full-resolution figure</a>
-        </div>
+        <div class="section-head"><h2 id="method-heading">Method</h2></div>
         <figure class="paper-figure">
           <img src="assets/method.webp?v=updated-workflow" width="4500" height="1622" alt="Paper diagram of the RSPrune pipeline, showing relevance, simulated group removal, and spatial evidence coverage." loading="lazy" decoding="async">
-          <figcaption>RSPrune scores groups using features from block ℓ and attention projections from block ℓ+1. Block ℓ+1 processes the full sequence before the selected groups continue through the remaining vision blocks.</figcaption>
+          <figcaption><strong>Overview of RSPrune.</strong> RSPrune scores groups using features from block ℓ and attention projections from block ℓ+1. Block ℓ+1 processes the full sequence before the selected groups continue through the remaining vision blocks. <a class="text-link" href="assets/method.webp?v=updated-workflow" target="_blank" rel="noopener">Open the workflow at full resolution</a></figcaption>
         </figure>
         <ol class="method-steps">
           <li><h3>Semantic relevance</h3><p>Rank visual groups by their similarity to the question. Patches in the top-ranked groups define which attention readouts to monitor.</p></li>
@@ -119,10 +106,10 @@
     <section class="benchmark-section" id="benchmarks" aria-labelledby="benchmarks-heading">
       <div class="wrap section">
         <div class="section-head">
-          <div><p class="section-label">Table 1</p><h2 id="benchmarks-heading">Benchmark results</h2></div>
-          <a class="text-link" href="#results">Compare pruning at matched ratios</a>
+          <p class="section-label">Table 1</p>
+          <h2 id="benchmarks-heading">Benchmark results</h2>
+          <p class="matrix-summary">RSPrune reaches <strong>47.1%</strong> average accuracy across the three benchmarks, <strong>2.9 percentage points</strong> above ZoomSearch in this comparison.</p>
         </div>
-        <p class="matrix-summary">RSPrune reaches <strong>47.1%</strong> average accuracy across the three benchmarks, <strong>2.9 percentage points</strong> above ZoomSearch in this comparison.</p>
         <p class="matrix-note" id="matrix-note">Accuracy is in percent. RSPrune uses 80% pruning for XLRS-Bench and LRS-VQA, and 70% for MME-RealWorld-RS. Scroll the table to see all metrics.</p>
         <div class="table-scroll matrix-scroll" tabindex="0" role="region" aria-label="Table 1 benchmark results" aria-describedby="matrix-note">
           <table class="benchmark-matrix">
@@ -167,13 +154,12 @@
           </table>
         </div>
         <p class="matrix-legend"><span><i class="score-best" aria-hidden="true"></i> Best</span><span><i class="score-second" aria-hidden="true"></i> Second best</span><span>Lower time and TFLOPs indicate better efficiency.</span></p>
+        <p class="matrix-next"><a class="text-link" href="#results">Compare pruning at matched ratios</a></p>
       </div>
     </section>
     <section class="results-section" id="results" aria-labelledby="results-heading">
       <div class="wrap section">
-        <div class="section-head">
-          <div><p class="section-label">Experiments</p><h2 id="results-heading">Pruning comparison</h2></div>
-        </div>
+        <div class="section-head"><h2 id="results-heading">Pruning comparison</h2></div>
         <div class="comparison-heading">
           <div><h3>Qualitative comparison at 90% pruning</h3><p>Can the open space in the center of this dense urban scene become a public park?</p></div>
           <label class="select-field" for="baseline-method">Conventional method
@@ -270,8 +256,8 @@
         </details>
       </div>
     </section>
-    <section class="wrap section editorial citation-section" id="citation">
-      <div><p class="section-label">Citation</p><h2>Cite RSPrune</h2></div>
+    <section class="wrap section citation-section" id="citation" aria-labelledby="citation-heading">
+      <div class="section-head"><h2 id="citation-heading">Citation</h2></div>
       <div class="bib">
         <button class="copy-button" type="button" hidden>Copy BibTeX</button>
         <pre><code id="bibtex">@misc{rsprune,
