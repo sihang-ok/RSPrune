@@ -216,18 +216,22 @@ section[tabindex="-1"]:focus-visible .section-head h2::after { background: var(-
 .matrix-summary strong { color: var(--accent-dark); }
 .matrix-note { margin: 0 0 .75rem; color: var(--muted); font-size: .94rem; }
 .matrix-next { margin-top: .9rem; }
-.benchmark-matrix { min-width: 70rem; border-collapse: separate; border-spacing: 0; font-size: .88rem; }
-.benchmark-matrix th, .benchmark-matrix td { padding: .55rem .45rem; border-bottom: 1px solid var(--line); }
-.benchmark-matrix tr > :first-child { padding-left: .75rem; }
-.benchmark-matrix thead th { text-align: center; }
+.benchmark-matrix { min-width: 70rem; border-collapse: separate; border-spacing: 0; }
+.benchmark-matrix th, .benchmark-matrix td { padding: .65rem .6rem; border-bottom: 1px solid var(--line); }
+.benchmark-matrix tr > :first-child { padding-left: .9rem; }
+.benchmark-matrix thead tr:first-child th { color: var(--accent-dark); font-size: .875rem; font-weight: 600; background: #eaf2fd; }
+.benchmark-matrix thead tr:nth-child(2) th { font-size: .875rem; font-weight: 500; background: #f6f9fe; }
+.benchmark-matrix thead tr:first-child > th + th { border-left: 1px solid #ccdcef; }
+.benchmark-matrix td:nth-child(5), .benchmark-matrix td:nth-child(9),
+.benchmark-matrix td:nth-child(13), .benchmark-matrix td:nth-child(14) { border-left: 1px solid #e5edf7; }
 .benchmark-matrix .matrix-method, .benchmark-matrix tbody th[scope="row"] {
   position: sticky; left: 0; text-align: left; min-width: 8.2rem; background: #fff;
   border-right: 1px solid var(--line);
 }
 .benchmark-matrix .matrix-method { background: #f0f6fd; z-index: 1; }
-.benchmark-matrix .matrix-group th { background: #f4f7fb; color: #39577b; font-weight: 650; }
-.benchmark-matrix .result-highlight th { background: #e5f2ff; }
-.score-best { background: #c6e4ff; color: #173853; font-weight: 720; }
+.benchmark-matrix .matrix-group th { background: #f4f7fb; color: #39577b; font-weight: 500; text-align: left; font-size: .875rem; padding-block: .5rem; }
+.benchmark-matrix .result-highlight th { background: #e5f2ff; font-weight: 600; }
+.score-best { background: #c6e4ff; color: #173853; font-weight: 650; }
 .score-second { background: #e7f2ff; color: #254a7c; }
 .matrix-legend { display: flex; flex-wrap: wrap; gap: .38rem 1rem; margin-top: .75rem; color: var(--muted); font-size: .88rem; }
 .matrix-legend span { display: inline-flex; gap: .4rem; align-items: center; }
@@ -260,13 +264,18 @@ section[tabindex="-1"]:focus-visible .section-head h2::after { background: var(-
 .comparison-rs .comparison-answer strong { color: #174a7f; }
 .table-scroll { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: .55rem; }
 .table-scroll tbody tr:hover { background-color: #eff5ff; }
-table { width: 100%; min-width: 45rem; white-space: nowrap; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-th, td { padding: .85rem 1rem; text-align: right; }
-th:first-child { text-align: left; }
-thead { color: #39577b; background: #f0f6fd; font-size: .9rem; }
+table {
+  width: 100%; min-width: 45rem; white-space: nowrap; border-collapse: collapse;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-size: .875rem; line-height: 1.5; font-variant-numeric: lining-nums tabular-nums;
+}
+th, td { padding: .85rem 1rem; text-align: center; vertical-align: middle; }
+th { font-family: Outfit, sans-serif; font-weight: 500; }
+tbody th[scope="row"], thead tr:first-child th:first-child { text-align: left; }
+thead { color: #39577b; background: #f0f6fd; font-size: .875rem; }
 tbody tr { border-top: 1px solid var(--line); }
 tbody small { display: block; font-weight: 500; color: var(--muted); }
-.result-highlight { background: #e5f2ff; color: #183d69; font-weight: 690; }
+.result-highlight { background: #e5f2ff; color: #183d69; font-weight: 600; }
 .supplementary-results { margin-top: 1.7rem; border-top: 1px solid var(--line); }
 .supplementary-results summary { padding-block: .9rem; cursor: pointer; color: #204e81; font-weight: 680; }
 .supplementary-results[open] > summary { margin-bottom: .5rem; }
