@@ -27,9 +27,9 @@
   --paper: #fcfdff;
   --tint: #f4f7fc;
   --line: #dce4ee;
-  --accent: #1b56a3;
-  --accent-dark: #15417c;
-  --brand-gradient: linear-gradient(110deg, #2041a1 0%, #3269da 20%, #007e9e 36%, #2466d8 52%, #6650c4 70%, #246bb6 86%, #2041a1 100%);
+  --accent: #194b91;
+  --accent-dark: #103567;
+  --brand-gradient: linear-gradient(110deg, #18378c 0%, #295bc4 20%, #006f91 36%, #2057bf 52%, #5743b0 70%, #1b5c9f 86%, #18378c 100%);
   --content: 72rem;
   --page: 74rem;
   --reading: 46rem;
@@ -55,18 +55,18 @@ main, section[id] { scroll-margin-top: var(--anchor-offset); }
 .section { padding: clamp(1.85rem, 4vw, 3rem) var(--panel-padding); }
 .page-glow {
   position: fixed; inset: 0; overflow: hidden; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse at 100% 0%, #203a5e0d, transparent 42%);
+  background: radial-gradient(ellipse at 100% 0%, #1d477b1c, transparent 42%);
 }
 .page-glow::before, .page-glow::after {
   content: ""; position: absolute; width: min(75vw, 62rem); aspect-ratio: 1;
 }
 .page-glow::before {
   top: -32%; left: -22%;
-  background: radial-gradient(ellipse, #d6e8ff88, #eaf3ff33 45%, transparent 70%);
+  background: radial-gradient(ellipse, #b7d1f19c, #d6e7fb55 45%, transparent 70%);
 }
 .page-glow::after {
   bottom: -42%; right: -26%;
-  background: radial-gradient(ellipse, #21426b22, #dce7f433 40%, transparent 70%);
+  background: radial-gradient(ellipse, #183c6933, #c8d9ee44 40%, transparent 70%);
 }
 .sr-only, .skip-link:not(:focus) {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -308,7 +308,7 @@ tbody small { display: block; font-weight: 500; color: var(--muted); }
 footer {
   --brand-gradient: linear-gradient(110deg, #90dcfa, #a7c4ff 55%, #c9bbff);
   border-top: 1px solid #334b66; color: #e3ecf8;
-  background: linear-gradient(115deg, #142640, #1d3656 58%, #223653);
+  background: linear-gradient(115deg, #10213a, #173050 58%, #1c2f4c);
 }
 .footer-inner { min-height: 5rem; }
 .footer-inner > a:last-child { font-size: .92rem; }
