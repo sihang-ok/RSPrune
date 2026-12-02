@@ -1,3 +1,74 @@
+const contents = document.querySelector('.contents');
+const disclosure = contents.querySelector('details');
+const contentsCurrent = contents.querySelector('.contents-current');
+const compactContents = window.matchMedia('(max-width: 940px)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const sectionLinks = Array.from(contents.querySelectorAll('a[href^="#"]'), (link) => ({
+  link,
+  section: document.getElementById(link.hash.slice(1)),
+}));
+let currentLink = null;
+let frame = null;
+
+function updateCurrentSection() {
+  frame = null;
+  const anchorOffset = parseFloat(getComputedStyle(sectionLinks[0].section).scrollMarginTop);
+  const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const readingLine = atBottom ? window.innerHeight * 0.6 : anchorOffset + 20;
+  let nextLink = null;
+  for (const { link, section } of sectionLinks) {
+    if (section.getBoundingClientRect().top > readingLine) break;
+    nextLink = link;
+  }
+  if (nextLink === currentLink) return;
+  currentLink?.removeAttribute('aria-current');
+  nextLink?.setAttribute('aria-current', 'location');
+  contentsCurrent.textContent = nextLink?.textContent || '';
+  currentLink = nextLink;
+}
+
+function scheduleSectionUpdate() {
+  if (frame === null) frame = requestAnimationFrame(updateCurrentSection);
+}
+
+function updateContentsLayout() {
+  disclosure.open = !compactContents.matches;
+  scheduleSectionUpdate();
+}
+
+contents.dataset.enhanced = '';
+compactContents.addEventListener('change', updateContentsLayout);
+updateContentsLayout();
+window.addEventListener('resize', scheduleSectionUpdate);
+window.addEventListener('scroll', scheduleSectionUpdate, { passive: true });
+window.addEventListener('hashchange', scheduleSectionUpdate);
+window.addEventListener('load', scheduleSectionUpdate);
+contents.addEventListener('click', (event) => {
+  if (compactContents.matches && event.target.closest('a')) disclosure.open = false;
+});
+contents.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && compactContents.matches && disclosure.open) {
+    disclosure.open = false;
+    disclosure.querySelector('summary').focus();
+  }
+});
+
+if ('IntersectionObserver' in window) {
+  const headingObserver = new IntersectionObserver((entries, observer) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      if (!reducedMotion.matches) target.classList.add('is-entering');
+      observer.unobserve(target);
+    }
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.section-head').forEach((heading) => headingObserver.observe(heading));
+}
+
+function animateComparison(element) {
+  if (reducedMotion.matches || !element.animate) return;
+  element.animate([{ opacity: 0.72 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+}
+
 const baseline = document.getElementById('baseline-method');
 const baselineHeading = document.getElementById('baseline-heading');
 const baselineImages = [
@@ -33,8 +104,14 @@ function updateBenchmark() {
     + '% pruning and for the unpruned baseline';
 }
 
-baseline.addEventListener('change', updateBaseline);
-ratio.addEventListener('change', updateBenchmark);
+baseline.addEventListener('change', () => {
+  updateBaseline();
+  animateComparison(baselineHeading.parentElement.querySelector('.comparison-images'));
+});
+ratio.addEventListener('change', () => {
+  updateBenchmark();
+  animateComparison(document.querySelector('tbody[data-budget]:not([hidden])'));
+});
 updateBaseline();
 updateBenchmark();
 

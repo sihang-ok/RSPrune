@@ -11,8 +11,8 @@
   <meta property="og:image" content="https://sihang-ok.github.io/RSPrune/assets/method.webp?v=updated-workflow">
   <link rel="canonical" href="https://sihang-ok.github.io/RSPrune/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css?v=academic-layout">
-  <script defer src="site.js?v=pruning-comparison"></script>
+  <link rel="stylesheet" href="site.css?v=section-navigation">
+  <script defer src="site.js?v=section-navigation"></script>
   <title>RSPrune · Visual Token Pruning for Remote Sensing</title>
 </head>
 <body id="top">
@@ -20,257 +20,280 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top"><img src="assets/mark.svg" width="28" height="28" alt=""> RSPrune</a>
-      <nav aria-label="Project sections">
-        <a href="#abstract">Abstract</a>
-        <a href="#pilot">Pilot study</a>
-        <a href="#method">Method</a>
-        <a href="#benchmarks">Results</a>
-        <a href="#results">Comparisons</a>
-        <a href="#citation">Citation</a>
-      </nav>
       <a class="header-code" href="https://github.com/sihang-ok/RSPrune">GitHub</a>
     </div>
   </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="paper-title">
-      <div class="wrap">
-        <h1 id="paper-title"><strong>RSPrune:</strong> Removal-Sensitivity-Guided Visual Token Pruning for Ultra-High-Resolution Remote Sensing MLLMs</h1>
-        <p class="authors">
-          <span><a href="https://openreview.net/profile?id=~Sihang_Zhao2">Sihang Zhao</a><sup>1,*</sup></span>
-          <span><a href="https://openreview.net/profile?id=~Chengjie_Jiang3">Chengjie Jiang</a><sup>2,*</sup></span>
-          <span><a href="https://openreview.net/profile?id=~Jing_Li53">Jing Li</a><sup>1,*</sup></span>
-          <span><a href="https://openreview.net/profile?id=~Yunqi_Zhou1">Yunqi Zhou</a><sup>3</sup></span>
-          <span><a href="https://openreview.net/profile?id=~Jiafeng_Yan1">Jiafeng Yan</a><sup>3</sup></span>
-          <span><a href="https://openreview.net/profile?id=~Jonathan_Li2">Jonathan Li</a><sup>4,†</sup></span>
-        </p>
-        <p class="affiliations">
-          <span><sup>1</sup> East China Normal University</span>
-          <span><sup>2</sup> Tsinghua University</span>
-          <span><sup>3</sup> Central University of Finance and Economics</span>
-          <span><sup>4</sup> University of Waterloo</span>
-        </p>
-        <p class="credit"><span>* Equal contribution</span><span>† Corresponding author</span></p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="https://github.com/sihang-ok/RSPrune">View code</a>
-          <a class="button" href="#method">See the method</a>
-          <a class="button" href="#benchmarks">See results</a>
+  <div class="page-layout">
+    <nav class="contents" aria-label="Project sections">
+      <details class="contents-disclosure" open>
+        <summary>On this page <span class="contents-current" aria-hidden="true"></span></summary>
+        <div class="contents-panel">
+          <p class="contents-label">On this page</p>
+          <ul class="contents-list">
+            <li><a href="#abstract">Abstract</a></li>
+            <li><a href="#pilot">Pilot study</a></li>
+            <li><a href="#method">Method</a></li>
+          </ul>
+          <ul class="contents-list">
+            <li><a href="#benchmarks">Benchmark results</a></li>
+            <li><a href="#results">Pruning comparison</a>
+              <ul>
+                <li><a href="#qualitative">Qualitative</a></li>
+                <li><a href="#quantitative">Quantitative</a></li>
+              </ul>
+            </li>
+          </ul>
+          <ul class="contents-list">
+            <li><a href="#citation">Citation</a></li>
+          </ul>
         </div>
-        <div class="benchmark-band">
-          <p class="benchmark-context">XLRS-Bench with Qwen3-VL-8B</p>
-          <dl class="metrics">
-            <div><dt>visual tokens pruned</dt><dd>80<span>%</span></dd></div>
-            <div><dt>inference speedup</dt><dd>6.43<span>×</span></dd></div>
-            <div><dt>fewer FLOPs</dt><dd>55.8<span>%</span></dd></div>
-          </dl>
+      </details>
+    </nav>
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="paper-title">
+        <div class="wrap">
+          <h1 id="paper-title"><strong>RSPrune:</strong> Removal-Sensitivity-Guided Visual Token Pruning for Ultra-High-Resolution Remote Sensing MLLMs</h1>
+          <p class="authors">
+            <span><a href="https://openreview.net/profile?id=~Sihang_Zhao2">Sihang Zhao</a><sup>1,*</sup></span>
+            <span><a href="https://openreview.net/profile?id=~Chengjie_Jiang3">Chengjie Jiang</a><sup>2,*</sup></span>
+            <span><a href="https://openreview.net/profile?id=~Jing_Li53">Jing Li</a><sup>1,*</sup></span>
+            <span><a href="https://openreview.net/profile?id=~Yunqi_Zhou1">Yunqi Zhou</a><sup>3</sup></span>
+            <span><a href="https://openreview.net/profile?id=~Jiafeng_Yan1">Jiafeng Yan</a><sup>3</sup></span>
+            <span><a href="https://openreview.net/profile?id=~Jonathan_Li2">Jonathan Li</a><sup>1,4,†</sup></span>
+          </p>
+          <p class="affiliations">
+            <span><sup>1</sup> East China Normal University</span>
+            <span><sup>2</sup> Tsinghua University</span>
+            <span><sup>3</sup> Central University of Finance and Economics</span>
+            <span><sup>4</sup> University of Waterloo</span>
+          </p>
+          <p class="credit"><span>* Equal contribution</span><span>† Corresponding author</span></p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://github.com/sihang-ok/RSPrune">View code</a>
+            <a class="button" href="#method">Method</a>
+            <a class="button" href="#benchmarks">Results</a>
+          </div>
+          <div class="benchmark-band">
+            <p class="benchmark-context">XLRS-Bench with Qwen3-VL-8B</p>
+            <dl class="metrics">
+              <div><dt>visual tokens pruned</dt><dd>80<span>%</span></dd></div>
+              <div><dt>inference speedup</dt><dd>6.43<span>×</span></dd></div>
+              <div><dt>fewer FLOPs</dt><dd>55.8<span>%</span></dd></div>
+            </dl>
+          </div>
         </div>
-      </div>
-    </section>
-    <section class="wrap section abstract-section" id="abstract" aria-labelledby="abstract-heading">
-      <div class="section-head"><h2 id="abstract-heading">Abstract</h2></div>
-      <div class="prose">
-        <p>Processing ultra-high-resolution remote sensing images with multimodal large language models incurs substantial computational overhead due to long visual token sequences. To mitigate this overhead, recent methods employ visual token pruning to discard less relevant tokens before multimodal reasoning. However, existing pruning methods typically operate after visual encoding, leaving the encoder overhead largely unchanged. Pruning at intermediate layers offers a way to reduce this cost, but requires carefully selecting visual groups to avoid disrupting subsequent feature interactions. To investigate this challenge, we conduct a layer-wise group-removal analysis and uncover three key observations: (1) text–vision relevance alone can overlook visual groups whose removal substantially affects subsequent feature encoding; (2) these removal-sensitive groups often correspond to important task-relevant visual regions; and (3) their relative removal sensitivity exhibits strong consistency across layers.</p>
-        <p>Motivated by these observations, we propose <strong>RSPrune</strong>, a training-free, <strong>R</strong>emoval-<strong>S</strong>ensitivity-guided visual token pruning method that performs a single pruning operation at an intermediate ViT layer. Specifically, it simulates group removal to estimate query-conditioned removal sensitivity, which then guides token selection. We further formulate fixed-budget selection as a spatially constrained evidence coverage problem, jointly preserving semantic relevance and removal-sensitive contextual information. Experiments on three datasets demonstrate that RSPrune reduces visual tokens by 80% while improving average accuracy from 41.6% to 47.1%, achieving a 6.43× inference speedup and reducing FLOPs by 55.8% relative to the Qwen3-VL-8B baseline.</p>
-      </div>
-    </section>
-    <section class="pilot-section" id="pilot" aria-labelledby="pilot-heading">
-      <div class="wrap section">
-        <div class="section-head"><h2 id="pilot-heading">Pilot study</h2></div>
-        <figure class="paper-figure">
-          <img src="assets/pilot-layer-removal.webp" width="4500" height="1516" alt="Satellite scene and layer-wise maps comparing attention, text–vision similarity, and removal sensitivity. At right, the paper compares the effects of removing groups with high and low removal sensitivity." loading="lazy" decoding="async">
-          <figcaption><strong>Figure 2. Layer-wise group-removal analysis.</strong> The mapped responses show spatial evidence of downstream influence beyond direct text–vision relevance. <a class="text-link" href="assets/pilot-layer-removal.webp" target="_blank" rel="noopener">Open Figure 2 at full resolution</a></figcaption>
-        </figure>
-        <figure class="paper-figure pilot-figure">
-          <img src="assets/pilot-results.webp" width="4500" height="2163" alt="Left, a scatter plot comparing text–vision similarity and removal-sensitivity ranks. Right, a heatmap tracking removal-sensitivity ranks across ViT blocks 12 to 20." loading="lazy" decoding="async">
-          <figcaption><strong>Figure 3. Rank correlation and consistency.</strong> The scatter plot compares the two ranking criteria. The heatmap tracks removal-sensitivity rankings across ViT blocks 12–20 using block 12 as the reference. <a class="text-link" href="assets/pilot-results.webp" target="_blank" rel="noopener">Open Figure 3 at full resolution</a></figcaption>
-        </figure>
-        <div class="pilot-findings" aria-label="Pilot study conclusions">
-          <div><h3>Relevance and influence diverge</h3><p>Text–vision similarity correlates weakly with removal sensitivity (Spearman ρ = 0.136). In the pilot example, removing a weakly aligned but highly sensitive group changes subsequent attention more than removing a strongly aligned group with low sensitivity.</p></div>
-          <div><h3>Relative influence persists across layers</h3><p>Removal-sensitivity rankings show consistent patterns from blocks 12 to 20. This supports estimating group importance once and pruning at an intermediate block.</p></div>
+      </section>
+      <section class="wrap section abstract-section" id="abstract" tabindex="-1" aria-labelledby="abstract-heading">
+        <div class="section-head"><h2 id="abstract-heading">Abstract</h2></div>
+        <div class="prose">
+          <p>Processing ultra-high-resolution remote sensing images with multimodal large language models incurs substantial computational overhead due to long visual token sequences. To mitigate this overhead, recent methods employ visual token pruning to discard less relevant tokens before multimodal reasoning. However, existing pruning methods typically operate after visual encoding, leaving the encoder overhead largely unchanged. Pruning at intermediate layers offers a way to reduce this cost, but requires carefully selecting visual groups to avoid disrupting subsequent feature interactions. To investigate this challenge, we conduct a layer-wise group-removal analysis and uncover three key observations: (1) text–vision relevance alone can overlook visual groups whose removal substantially affects subsequent feature encoding; (2) these removal-sensitive groups often correspond to important task-relevant visual regions; and (3) their relative removal sensitivity exhibits strong consistency across layers.</p>
+          <p>Motivated by these observations, we propose <strong>RSPrune</strong>, a training-free, <strong>R</strong>emoval-<strong>S</strong>ensitivity-guided visual token pruning method that performs a single pruning operation at an intermediate ViT layer. Specifically, it simulates group removal to estimate query-conditioned removal sensitivity, which then guides token selection. We further formulate fixed-budget selection as a spatially constrained evidence coverage problem, jointly preserving semantic relevance and removal-sensitive contextual information. Experiments on three datasets demonstrate that RSPrune reduces visual tokens by 80% while improving average accuracy from 41.6% to 47.1%, achieving a 6.43× inference speedup and reducing FLOPs by 55.8% relative to the Qwen3-VL-8B baseline.</p>
         </div>
-      </div>
-    </section>
-    <section class="method-section" id="method" aria-labelledby="method-heading">
-      <div class="wrap section">
-        <div class="section-head"><h2 id="method-heading">Method</h2></div>
-        <figure class="paper-figure">
-          <img src="assets/method.webp?v=updated-workflow" width="4500" height="1622" alt="Paper diagram of the RSPrune pipeline, showing relevance, simulated group removal, and spatial evidence coverage." loading="lazy" decoding="async">
-          <figcaption><strong>Overview of RSPrune.</strong> RSPrune scores groups using features from block ℓ and attention projections from block ℓ+1. Block ℓ+1 processes the full sequence before the selected groups continue through the remaining vision blocks. <a class="text-link" href="assets/method.webp?v=updated-workflow" target="_blank" rel="noopener">Open the workflow at full resolution</a></figcaption>
-        </figure>
-        <ol class="method-steps">
-          <li><h3>Semantic relevance</h3><p>Rank visual groups by their similarity to the question. Patches in the top-ranked groups define which attention readouts to monitor.</p></li>
-          <li><h3>Removal sensitivity</h3><p>Hold the queries fixed and simulate excluding a candidate source group. Score how much the attention readouts change.</p></li>
-          <li><h3>Spatial evidence coverage</h3><p>Greedily select a fixed number of groups using direct relevance and the added coverage of nearby removal-sensitive evidence.</p></li>
-        </ol>
-      </div>
-    </section>
-    <section class="benchmark-section" id="benchmarks" aria-labelledby="benchmarks-heading">
-      <div class="wrap section">
-        <div class="section-head">
-          <p class="section-label">Table 1</p>
-          <h2 id="benchmarks-heading">Benchmark results</h2>
-          <p class="matrix-summary">RSPrune reaches <strong>47.1%</strong> average accuracy across the three benchmarks, <strong>2.9 percentage points</strong> above ZoomSearch in this comparison.</p>
-        </div>
-        <p class="matrix-note" id="matrix-note">Accuracy is in percent. RSPrune uses 80% pruning for XLRS-Bench and LRS-VQA, and 70% for MME-RealWorld-RS. Scroll the table to see all metrics.</p>
-        <div class="table-scroll matrix-scroll" tabindex="0" role="region" aria-label="Table 1 benchmark results" aria-describedby="matrix-note">
-          <table class="benchmark-matrix">
-            <caption class="sr-only">Paper Table 1, model accuracy and efficiency across three benchmarks</caption>
-            <colgroup span="1"></colgroup><colgroup span="3"></colgroup><colgroup span="4"></colgroup><colgroup span="4"></colgroup><colgroup span="1"></colgroup><colgroup span="2"></colgroup>
-            <thead>
-              <tr><th class="matrix-method" scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="3">XLRS-Bench</th><th scope="colgroup" colspan="4">LRS-VQA</th><th scope="colgroup" colspan="4">MME-RealWorld-RS</th><th scope="colgroup">3 datasets</th><th scope="colgroup" colspan="2">Efficiency</th></tr>
-              <tr><th scope="col">Perception</th><th scope="col">Reasoning</th><th scope="col">Avg.</th><th scope="col">FAIR</th><th scope="col">Bridge</th><th scope="col">STAR</th><th scope="col">Avg.</th><th scope="col">Position</th><th scope="col">Color</th><th scope="col">Count</th><th scope="col">Avg.</th><th scope="col">Avg.</th><th scope="col">Time (s)</th><th scope="col">TFLOPs</th></tr>
-            </thead>
-            <tbody>
-              <tr class="matrix-group"><th scope="rowgroup" colspan="15">Closed-source MLLMs</th></tr>
-              <tr><th scope="row">Claude 3.7 Sonnet</th><td>36.0</td><td>47.6</td><td>40.5</td><td>25.7</td><td>29.5</td><td>30.1</td><td>28.4</td><td>56.6</td><td>52.1</td><td>28.5</td><td>45.7</td><td>38.2</td><td>—</td><td>—</td></tr>
-              <tr><th scope="row">GPT-4o</th><td>24.4</td><td>45.2</td><td>32.4</td><td>22.2</td><td>31.8</td><td>27.4</td><td>27.1</td><td>60.6</td><td>60.3</td><td>34.3</td><td>51.7</td><td>37.1</td><td>—</td><td>—</td></tr>
-              <tr><th scope="row">Gemini 2.5 Pro</th><td>41.9</td><td>47.5</td><td>44.1</td><td>28.9</td><td>31.2</td><td>32.7</td><td>30.9</td><td>28.9</td><td>31.2</td><td>32.7</td><td>30.9</td><td>35.3</td><td>—</td><td>—</td></tr>
-            </tbody>
-            <tbody>
-              <tr class="matrix-group"><th scope="rowgroup" colspan="15">Open-weight MLLMs</th></tr>
-              <tr><th scope="row">LLaVA-OV-7B</th><td>37.7</td><td>52.5</td><td>43.4</td><td>20.6</td><td class="score-second">35.1</td><td>26.1</td><td>27.3</td><td>64.8</td><td class="score-second">61.4</td><td>33.8</td><td>53.3</td><td>41.3</td><td>4.3</td><td>141.3</td></tr>
-              <tr><th scope="row">InternVL3-8B</th><td>40.8</td><td>53.3</td><td>45.6</td><td>24.8</td><td>33.4</td><td>29.3</td><td>29.2</td><td>24.8</td><td>33.4</td><td>29.3</td><td>29.2</td><td>34.7</td><td>1.7</td><td>53.4</td></tr>
-              <tr><th scope="row">Qwen2.5-VL-7B</th><td>45.7</td><td>50.1</td><td>47.4</td><td>23.9</td><td>34.2</td><td>30.2</td><td>29.4</td><td>55.9</td><td>48.5</td><td>18.6</td><td>41.0</td><td>39.3</td><td>2.6</td><td>117.8</td></tr>
-              <tr><th scope="row">Qwen3-VL-8B</th><td class="score-second">45.9</td><td>57.6</td><td>50.4</td><td class="score-best">29.7</td><td>32.8</td><td class="score-best">35.0</td><td class="score-second">32.5</td><td>48.1</td><td>21.4</td><td class="score-best">56.4</td><td>41.9</td><td>41.6</td><td>3.2</td><td>102.3</td></tr>
-            </tbody>
-            <tbody>
-              <tr class="matrix-group"><th scope="rowgroup" colspan="15">Remote Sensing MLLMs</th></tr>
-              <tr><th scope="row">GeoChat</th><td>21.0</td><td>26.2</td><td>22.9</td><td>20.2</td><td>24.5</td><td>13.8</td><td>19.5</td><td>25.1</td><td>23.1</td><td>15.7</td><td>21.3</td><td>21.2</td><td>1.4</td><td>20.7</td></tr>
-              <tr><th scope="row">EarthDial</th><td>31.2</td><td>54.9</td><td>40.3</td><td>15.3</td><td>25.8</td><td>19.6</td><td>19.2</td><td>42.6</td><td>26.5</td><td>25.9</td><td>31.7</td><td>30.4</td><td class="score-second">1.4</td><td class="score-second">10.8</td></tr>
-              <tr><th scope="row">VHM</th><td>27.0</td><td>42.1</td><td>32.8</td><td>24.3</td><td>27.5</td><td>28.3</td><td>26.7</td><td>35.2</td><td>20.3</td><td>16.8</td><td>24.1</td><td>27.9</td><td>2.3</td><td class="score-best">9.8</td></tr>
-            </tbody>
-            <tbody>
-              <tr class="matrix-group"><th scope="rowgroup" colspan="15">Ultra-HR token compression</th></tr>
-              <tr><th scope="row">GeoLLaVA-8K</th><td>44.5</td><td class="score-best">62.6</td><td class="score-best">51.5</td><td>21.8</td><td>29.2</td><td>26.4</td><td>25.8</td><td>34.9</td><td>27.9</td><td>22.3</td><td>28.4</td><td>35.2</td><td>1.6</td><td>54.4</td></tr>
-              <tr><th scope="row">UHR-BAT</th><td>43.4</td><td>56.9</td><td>48.6</td><td>16.6</td><td>23.5</td><td>20.0</td><td>20.0</td><td>44.0</td><td>42.0</td><td>14.0</td><td>33.3</td><td>34.0</td><td>419.7</td><td>863.2</td></tr>
-            </tbody>
-            <tbody>
-              <tr class="matrix-group"><th scope="rowgroup" colspan="15">Other ultra-HR methods</th></tr>
-              <tr><th scope="row">ZoomSearch</th><td>44.8</td><td>53.1</td><td>48.0</td><td>25.9</td><td>31.2</td><td>33.5</td><td>30.2</td><td class="score-second">67.1</td><td>46.8</td><td class="score-second">52.0</td><td class="score-second">54.4</td><td class="score-second">44.2</td><td>15.3</td><td>1033.1</td></tr>
-              <tr><th scope="row">ZoomEarth</th><td>33.6</td><td>48.3</td><td>39.2</td><td>20.0</td><td>23.2</td><td>21.6</td><td>21.6</td><td>46.6</td><td>41.9</td><td>27.6</td><td>38.7</td><td>33.2</td><td>22.3</td><td>17.1</td></tr>
-            </tbody>
-            <tbody>
-              <tr class="result-highlight"><th scope="row">RSPrune</th><td class="score-best">46.0</td><td class="score-second">58.5</td><td class="score-second">50.8</td><td class="score-second">29.1</td><td class="score-best">37.9</td><td class="score-second">34.0</td><td class="score-best">33.7</td><td class="score-best">75.7</td><td class="score-best">66.1</td><td>29.1</td><td class="score-best">56.9</td><td class="score-best">47.1</td><td class="score-best">0.5</td><td>45.2</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="matrix-legend"><span><i class="score-best" aria-hidden="true"></i> Best</span><span><i class="score-second" aria-hidden="true"></i> Second best</span><span>Lower time and TFLOPs indicate better efficiency.</span></p>
-        <p class="matrix-next"><a class="text-link" href="#results">Compare pruning at matched ratios</a></p>
-      </div>
-    </section>
-    <section class="results-section" id="results" aria-labelledby="results-heading">
-      <div class="wrap section">
-        <div class="section-head"><h2 id="results-heading">Pruning comparison</h2></div>
-        <div class="comparison-heading">
-          <div><h3>Qualitative comparison at 90% pruning</h3><p>Can the open space in the center of this dense urban scene become a public park?</p></div>
-          <label class="select-field" for="baseline-method">Conventional method
-            <select id="baseline-method">
-              <option value="visionzip">VisionZip</option>
-              <option value="zoo-prune">ZOO-Prune</option>
-              <option value="divprune">DivPrune</option>
-            </select>
-          </label>
-        </div>
-        <div class="comparison-grid">
-          <article class="comparison-card" aria-labelledby="baseline-heading">
-            <p class="comparison-category">Conventional pruning</p>
-            <h4 id="baseline-heading">VisionZip</h4>
-            <div class="comparison-images">
-              <figure>
-                <a id="baseline-tokens-link" href="assets/visionzip-tokens.webp" target="_blank" rel="noopener">
-                  <img id="baseline-tokens" src="assets/visionzip-tokens.webp" width="1003" height="657" alt="VisionZip retained visual tokens at 90% pruning." loading="lazy" decoding="async">
-                </a>
-                <figcaption>Retained visual tokens</figcaption>
-              </figure>
-              <figure>
-                <a id="baseline-attention-link" href="assets/visionzip-attention.webp" target="_blank" rel="noopener">
-                  <img id="baseline-attention" src="assets/visionzip-attention.webp" width="984" height="657" alt="VisionZip attention map at 90% pruning." loading="lazy" decoding="async">
-                </a>
-                <figcaption>Attention map</figcaption>
-              </figure>
-            </div>
-            <p class="comparison-answer"><strong>Predicted B</strong> · Too densely built up</p>
-          </article>
-          <article class="comparison-card comparison-rs" aria-labelledby="rsprune-heading">
-            <p class="comparison-category">Removal-sensitivity-guided pruning</p>
-            <h4 id="rsprune-heading">RSPrune</h4>
-            <div class="comparison-images">
-              <figure>
-                <a href="assets/rsprune-tokens.webp" target="_blank" rel="noopener">
-                  <img src="assets/rsprune-tokens.webp" width="1003" height="656" alt="RSPrune retained visual tokens at 90% pruning." loading="lazy" decoding="async">
-                </a>
-                <figcaption>Retained visual tokens</figcaption>
-              </figure>
-              <figure>
-                <a href="assets/rsprune-attention.webp" target="_blank" rel="noopener">
-                  <img src="assets/rsprune-attention.webp" width="984" height="656" alt="RSPrune attention map highlighting the open space inside the red box." loading="lazy" decoding="async">
-                </a>
-                <figcaption>Attention map</figcaption>
-              </figure>
-            </div>
-            <p class="comparison-answer"><strong>Predicted A · Correct</strong> · Open space is available</p>
-          </article>
-        </div>
-        <p class="comparison-note">The red box marks the queried region. In this example, all three conventional methods predict B at 90% pruning, while RSPrune attends to evidence inside the region and predicts A. <a class="text-link" href="assets/urban.webp" target="_blank" rel="noopener">Open the full paper figure</a></p>
-        <div class="comparison-heading quantitative-heading">
-          <div><h3>Quantitative comparison</h3><p>All pruning methods use the same Qwen3-VL-8B backbone. The unpruned model is shown as a reference.</p></div>
-          <label class="select-field" for="benchmark-ratio">Tokens pruned
-            <select id="benchmark-ratio">
-              <option value="70">70%</option>
-              <option value="80" selected>80%</option>
-              <option value="90">90%</option>
-            </select>
-          </label>
-        </div>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark results table">
-          <table>
-            <caption class="sr-only" id="benchmark-caption">Accuracy and efficiency at 80% pruning and for the unpruned baseline</caption>
-            <thead><tr><th scope="col">Method</th><th scope="col">XLRS-Bench</th><th scope="col">LRS-VQA</th><th scope="col">MME-RealWorld-RS</th><th scope="col">Latency (s)</th><th scope="col">TFLOPs</th></tr></thead>
-            <tbody><tr><th scope="row">Qwen3-VL-8B <small>Unpruned</small></th><td>50.4%</td><td>32.5%</td><td>41.9%</td><td>3.2</td><td>102.3</td></tr></tbody>
-            <tbody data-budget="70" hidden>
-              <tr><th scope="row">VisionZip</th><td>49.8%</td><td>32.1%</td><td>53.2%</td><td>2.1</td><td>64.1</td></tr>
-              <tr><th scope="row">ZOO-Prune</th><td>49.0%</td><td>31.6%</td><td>53.7%</td><td>6.8</td><td>93.7</td></tr>
-              <tr><th scope="row">DivPrune</th><td>48.8%</td><td>31.4%</td><td>50.9%</td><td>6.6</td><td>64.2</td></tr>
-              <tr class="result-highlight"><th scope="row">RSPrune</th><td>50.4%</td><td>32.8%</td><td>56.9%</td><td>0.6</td><td>51.5</td></tr>
-            </tbody>
-            <tbody data-budget="80">
-              <tr><th scope="row">VisionZip</th><td>50.4%</td><td>32.1%</td><td>51.1%</td><td>2.0</td><td>59.0</td></tr>
-              <tr><th scope="row">ZOO-Prune</th><td>49.3%</td><td>31.6%</td><td>52.7%</td><td>4.8</td><td>100.3</td></tr>
-              <tr><th scope="row">DivPrune</th><td>49.3%</td><td>31.4%</td><td>48.5%</td><td>4.6</td><td>59.1</td></tr>
-              <tr class="result-highlight"><th scope="row">RSPrune</th><td>50.8%</td><td>33.7%</td><td>56.2%</td><td>0.5</td><td>45.2</td></tr>
-            </tbody>
-            <tbody data-budget="90" hidden>
-              <tr><th scope="row">VisionZip</th><td>49.6%</td><td>31.3%</td><td>47.5%</td><td>2.0</td><td>54.0</td></tr>
-              <tr><th scope="row">ZOO-Prune</th><td>49.6%</td><td>30.4%</td><td>50.2%</td><td>3.3</td><td>95.2</td></tr>
-              <tr><th scope="row">DivPrune</th><td>48.8%</td><td>30.2%</td><td>48.5%</td><td>2.9</td><td>54.1</td></tr>
-              <tr class="result-highlight"><th scope="row">RSPrune</th><td>49.8%</td><td>30.5%</td><td>55.1%</td><td>0.4</td><td>39.1</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="comparison-note">Benchmark columns report average accuracy. Within each pruning ratio, RSPrune uses the least latency and compute among the methods compared. At 90%, VisionZip leads on LRS-VQA.</p>
-        <details class="supplementary-results">
-          <summary>More examples on object counting and routing</summary>
+      </section>
+      <section class="pilot-section" id="pilot" tabindex="-1" aria-labelledby="pilot-heading">
+        <div class="wrap section">
+          <div class="section-head"><h2 id="pilot-heading">Pilot study</h2></div>
           <figure class="paper-figure">
-            <img src="assets/spatial.webp" width="4500" height="3058" alt="Paper comparison of three methods on counting buildings within a region and reasoning about the shortest route." loading="lazy" decoding="async">
-            <figcaption>Supplementary examples compare retained tokens, attention maps, and predictions for region counting and shortest-route reasoning. <a class="text-link" href="assets/spatial.webp" target="_blank" rel="noopener">Open full-resolution comparison</a></figcaption>
+            <img src="assets/pilot-layer-removal.webp" width="4500" height="1516" alt="Satellite scene and layer-wise maps comparing attention, text–vision similarity, and removal sensitivity. At right, the paper compares the effects of removing groups with high and low removal sensitivity." loading="lazy" decoding="async">
+            <figcaption><strong>Figure 2. Layer-wise group-removal analysis.</strong> The mapped responses show spatial evidence of downstream influence beyond direct text–vision relevance. <a class="text-link" href="assets/pilot-layer-removal.webp" target="_blank" rel="noopener">Open Figure 2 at full resolution</a></figcaption>
           </figure>
-        </details>
-      </div>
-    </section>
-    <section class="wrap section citation-section" id="citation" aria-labelledby="citation-heading">
-      <div class="section-head"><h2 id="citation-heading">Citation</h2></div>
-      <div class="bib">
-        <button class="copy-button" type="button" hidden>Copy BibTeX</button>
-        <pre><code id="bibtex">@misc{rsprune,
+          <figure class="paper-figure pilot-figure">
+            <img src="assets/pilot-results.webp" width="4500" height="2163" alt="Left, a scatter plot comparing text–vision similarity and removal-sensitivity ranks. Right, a heatmap tracking removal-sensitivity ranks across ViT blocks 12 to 20." loading="lazy" decoding="async">
+            <figcaption><strong>Figure 3. Rank correlation and consistency.</strong> The scatter plot compares the two ranking criteria. The heatmap tracks removal-sensitivity rankings across ViT blocks 12–20 using block 12 as the reference. <a class="text-link" href="assets/pilot-results.webp" target="_blank" rel="noopener">Open Figure 3 at full resolution</a></figcaption>
+          </figure>
+          <div class="pilot-findings" aria-label="Pilot study conclusions">
+            <div><h3>Relevance and influence diverge</h3><p>Text–vision similarity correlates weakly with removal sensitivity (Spearman ρ = 0.136). In the pilot example, removing a weakly aligned but highly sensitive group changes subsequent attention more than removing a strongly aligned group with low sensitivity.</p></div>
+            <div><h3>Relative influence persists across layers</h3><p>Removal-sensitivity rankings show consistent patterns from blocks 12 to 20. This supports estimating group importance once and pruning at an intermediate block.</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="method-section" id="method" tabindex="-1" aria-labelledby="method-heading">
+        <div class="wrap section">
+          <div class="section-head"><h2 id="method-heading">Method</h2></div>
+          <figure class="paper-figure">
+            <img src="assets/method.webp?v=updated-workflow" width="4500" height="1622" alt="Paper diagram of the RSPrune pipeline, showing relevance, simulated group removal, and spatial evidence coverage." loading="lazy" decoding="async">
+            <figcaption><strong>Overview of RSPrune.</strong> RSPrune scores groups using features from block ℓ and attention projections from block ℓ+1. Block ℓ+1 processes the full sequence before the selected groups continue through the remaining vision blocks. <a class="text-link" href="assets/method.webp?v=updated-workflow" target="_blank" rel="noopener">Open the workflow at full resolution</a></figcaption>
+          </figure>
+          <ol class="method-steps">
+            <li><h3>Semantic relevance</h3><p>Rank visual groups by their similarity to the question. Patches in the top-ranked groups define which attention readouts to monitor.</p></li>
+            <li><h3>Removal sensitivity</h3><p>Hold the queries fixed and simulate excluding a candidate source group. Score how much the attention readouts change.</p></li>
+            <li><h3>Spatial evidence coverage</h3><p>Greedily select a fixed number of groups using direct relevance and the added coverage of nearby removal-sensitive evidence.</p></li>
+          </ol>
+        </div>
+      </section>
+      <section class="benchmark-section" id="benchmarks" tabindex="-1" aria-labelledby="benchmarks-heading">
+        <div class="wrap section">
+          <div class="section-head">
+            <p class="section-label">Table 1</p>
+            <h2 id="benchmarks-heading">Benchmark results</h2>
+            <p class="matrix-summary">RSPrune reaches <strong>47.1%</strong> average accuracy across the three benchmarks, <strong>2.9 percentage points</strong> above ZoomSearch in this comparison.</p>
+          </div>
+          <p class="matrix-note" id="matrix-note">Accuracy is in percent. RSPrune uses 80% pruning for XLRS-Bench and LRS-VQA, and 70% for MME-RealWorld-RS. Scroll the table to see all metrics.</p>
+          <div class="table-scroll matrix-scroll" tabindex="0" role="region" aria-label="Table 1 benchmark results" aria-describedby="matrix-note">
+            <table class="benchmark-matrix">
+              <caption class="sr-only">Paper Table 1, model accuracy and efficiency across three benchmarks</caption>
+              <colgroup span="1"></colgroup><colgroup span="3"></colgroup><colgroup span="4"></colgroup><colgroup span="4"></colgroup><colgroup span="1"></colgroup><colgroup span="2"></colgroup>
+              <thead>
+                <tr><th class="matrix-method" scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="3">XLRS-Bench</th><th scope="colgroup" colspan="4">LRS-VQA</th><th scope="colgroup" colspan="4">MME-RealWorld-RS</th><th scope="colgroup">3 datasets</th><th scope="colgroup" colspan="2">Efficiency</th></tr>
+                <tr><th scope="col">Perception</th><th scope="col">Reasoning</th><th scope="col">Avg.</th><th scope="col">FAIR</th><th scope="col">Bridge</th><th scope="col">STAR</th><th scope="col">Avg.</th><th scope="col">Position</th><th scope="col">Color</th><th scope="col">Count</th><th scope="col">Avg.</th><th scope="col">Avg.</th><th scope="col">Time (s)</th><th scope="col">TFLOPs</th></tr>
+              </thead>
+              <tbody>
+                <tr class="matrix-group"><th scope="rowgroup" colspan="15">Closed-source MLLMs</th></tr>
+                <tr><th scope="row">Claude 3.7 Sonnet</th><td>36.0</td><td>47.6</td><td>40.5</td><td>25.7</td><td>29.5</td><td>30.1</td><td>28.4</td><td>56.6</td><td>52.1</td><td>28.5</td><td>45.7</td><td>38.2</td><td>—</td><td>—</td></tr>
+                <tr><th scope="row">GPT-4o</th><td>24.4</td><td>45.2</td><td>32.4</td><td>22.2</td><td>31.8</td><td>27.4</td><td>27.1</td><td>60.6</td><td>60.3</td><td>34.3</td><td>51.7</td><td>37.1</td><td>—</td><td>—</td></tr>
+                <tr><th scope="row">Gemini 2.5 Pro</th><td>41.9</td><td>47.5</td><td>44.1</td><td>28.9</td><td>31.2</td><td>32.7</td><td>30.9</td><td>28.9</td><td>31.2</td><td>32.7</td><td>30.9</td><td>35.3</td><td>—</td><td>—</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="matrix-group"><th scope="rowgroup" colspan="15">Open-weight MLLMs</th></tr>
+                <tr><th scope="row">LLaVA-OV-7B</th><td>37.7</td><td>52.5</td><td>43.4</td><td>20.6</td><td class="score-second">35.1</td><td>26.1</td><td>27.3</td><td>64.8</td><td class="score-second">61.4</td><td>33.8</td><td>53.3</td><td>41.3</td><td>4.3</td><td>141.3</td></tr>
+                <tr><th scope="row">InternVL3-8B</th><td>40.8</td><td>53.3</td><td>45.6</td><td>24.8</td><td>33.4</td><td>29.3</td><td>29.2</td><td>24.8</td><td>33.4</td><td>29.3</td><td>29.2</td><td>34.7</td><td>1.7</td><td>53.4</td></tr>
+                <tr><th scope="row">Qwen2.5-VL-7B</th><td>45.7</td><td>50.1</td><td>47.4</td><td>23.9</td><td>34.2</td><td>30.2</td><td>29.4</td><td>55.9</td><td>48.5</td><td>18.6</td><td>41.0</td><td>39.3</td><td>2.6</td><td>117.8</td></tr>
+                <tr><th scope="row">Qwen3-VL-8B</th><td class="score-second">45.9</td><td>57.6</td><td>50.4</td><td class="score-best">29.7</td><td>32.8</td><td class="score-best">35.0</td><td class="score-second">32.5</td><td>48.1</td><td>21.4</td><td class="score-best">56.4</td><td>41.9</td><td>41.6</td><td>3.2</td><td>102.3</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="matrix-group"><th scope="rowgroup" colspan="15">Remote Sensing MLLMs</th></tr>
+                <tr><th scope="row">GeoChat</th><td>21.0</td><td>26.2</td><td>22.9</td><td>20.2</td><td>24.5</td><td>13.8</td><td>19.5</td><td>25.1</td><td>23.1</td><td>15.7</td><td>21.3</td><td>21.2</td><td>1.4</td><td>20.7</td></tr>
+                <tr><th scope="row">EarthDial</th><td>31.2</td><td>54.9</td><td>40.3</td><td>15.3</td><td>25.8</td><td>19.6</td><td>19.2</td><td>42.6</td><td>26.5</td><td>25.9</td><td>31.7</td><td>30.4</td><td class="score-second">1.4</td><td class="score-second">10.8</td></tr>
+                <tr><th scope="row">VHM</th><td>27.0</td><td>42.1</td><td>32.8</td><td>24.3</td><td>27.5</td><td>28.3</td><td>26.7</td><td>35.2</td><td>20.3</td><td>16.8</td><td>24.1</td><td>27.9</td><td>2.3</td><td class="score-best">9.8</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="matrix-group"><th scope="rowgroup" colspan="15">Ultra-HR token compression</th></tr>
+                <tr><th scope="row">GeoLLaVA-8K</th><td>44.5</td><td class="score-best">62.6</td><td class="score-best">51.5</td><td>21.8</td><td>29.2</td><td>26.4</td><td>25.8</td><td>34.9</td><td>27.9</td><td>22.3</td><td>28.4</td><td>35.2</td><td>1.6</td><td>54.4</td></tr>
+                <tr><th scope="row">UHR-BAT</th><td>43.4</td><td>56.9</td><td>48.6</td><td>16.6</td><td>23.5</td><td>20.0</td><td>20.0</td><td>44.0</td><td>42.0</td><td>14.0</td><td>33.3</td><td>34.0</td><td>419.7</td><td>863.2</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="matrix-group"><th scope="rowgroup" colspan="15">Other ultra-HR methods</th></tr>
+                <tr><th scope="row">ZoomSearch</th><td>44.8</td><td>53.1</td><td>48.0</td><td>25.9</td><td>31.2</td><td>33.5</td><td>30.2</td><td class="score-second">67.1</td><td>46.8</td><td class="score-second">52.0</td><td class="score-second">54.4</td><td class="score-second">44.2</td><td>15.3</td><td>1033.1</td></tr>
+                <tr><th scope="row">ZoomEarth</th><td>33.6</td><td>48.3</td><td>39.2</td><td>20.0</td><td>23.2</td><td>21.6</td><td>21.6</td><td>46.6</td><td>41.9</td><td>27.6</td><td>38.7</td><td>33.2</td><td>22.3</td><td>17.1</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="result-highlight"><th scope="row">RSPrune</th><td class="score-best">46.0</td><td class="score-second">58.5</td><td class="score-second">50.8</td><td class="score-second">29.1</td><td class="score-best">37.9</td><td class="score-second">34.0</td><td class="score-best">33.7</td><td class="score-best">75.7</td><td class="score-best">66.1</td><td>29.1</td><td class="score-best">56.9</td><td class="score-best">47.1</td><td class="score-best">0.5</td><td>45.2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="matrix-legend"><span><i class="score-best" aria-hidden="true"></i> Best</span><span><i class="score-second" aria-hidden="true"></i> Second best</span><span>Lower time and TFLOPs indicate better efficiency.</span></p>
+          <p class="matrix-next"><a class="text-link" href="#results">Compare pruning at matched ratios</a></p>
+        </div>
+      </section>
+      <section class="results-section" id="results" tabindex="-1" aria-labelledby="results-heading">
+        <div class="wrap section">
+          <div class="section-head"><h2 id="results-heading">Pruning comparison</h2></div>
+          <section class="experiment-block" id="qualitative" tabindex="-1" aria-labelledby="qualitative-heading">
+            <div class="comparison-heading">
+              <div><h3 id="qualitative-heading">Qualitative comparison at 90% pruning</h3><p>Can the open space in the center of this dense urban scene become a public park?</p></div>
+              <label class="select-field" for="baseline-method">Conventional method
+                <select id="baseline-method">
+                  <option value="visionzip">VisionZip</option>
+                  <option value="zoo-prune">ZOO-Prune</option>
+                  <option value="divprune">DivPrune</option>
+                </select>
+              </label>
+            </div>
+            <div class="comparison-grid">
+              <article class="comparison-card" aria-labelledby="baseline-heading">
+                <p class="comparison-category">Conventional pruning</p>
+                <h4 id="baseline-heading">VisionZip</h4>
+                <div class="comparison-images">
+                  <figure>
+                    <a id="baseline-tokens-link" href="assets/visionzip-tokens.webp" target="_blank" rel="noopener">
+                      <img id="baseline-tokens" src="assets/visionzip-tokens.webp" width="1003" height="657" alt="VisionZip retained visual tokens at 90% pruning." loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Retained visual tokens</figcaption>
+                  </figure>
+                  <figure>
+                    <a id="baseline-attention-link" href="assets/visionzip-attention.webp" target="_blank" rel="noopener">
+                      <img id="baseline-attention" src="assets/visionzip-attention.webp" width="984" height="657" alt="VisionZip attention map at 90% pruning." loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Attention map</figcaption>
+                  </figure>
+                </div>
+                <p class="comparison-answer"><strong>Predicted B</strong> · Too densely built up</p>
+              </article>
+              <article class="comparison-card comparison-rs" aria-labelledby="rsprune-heading">
+                <p class="comparison-category">Removal-sensitivity-guided pruning</p>
+                <h4 id="rsprune-heading">RSPrune</h4>
+                <div class="comparison-images">
+                  <figure>
+                    <a href="assets/rsprune-tokens.webp" target="_blank" rel="noopener">
+                      <img src="assets/rsprune-tokens.webp" width="1003" height="656" alt="RSPrune retained visual tokens at 90% pruning." loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Retained visual tokens</figcaption>
+                  </figure>
+                  <figure>
+                    <a href="assets/rsprune-attention.webp" target="_blank" rel="noopener">
+                      <img src="assets/rsprune-attention.webp" width="984" height="656" alt="RSPrune attention map highlighting the open space inside the red box." loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Attention map</figcaption>
+                  </figure>
+                </div>
+                <p class="comparison-answer"><strong>Predicted A · Correct</strong> · Open space is available</p>
+              </article>
+            </div>
+            <p class="comparison-note">The red box marks the queried region. In this example, all three conventional methods predict B at 90% pruning, while RSPrune attends to evidence inside the region and predicts A. <a class="text-link" href="assets/urban.webp" target="_blank" rel="noopener">Open the full paper figure</a></p>
+            <details class="supplementary-results">
+              <summary>More examples on object counting and routing</summary>
+              <figure class="paper-figure">
+                <img src="assets/spatial.webp" width="4500" height="3058" alt="Paper comparison of three methods on counting buildings within a region and reasoning about the shortest route." loading="lazy" decoding="async">
+                <figcaption>Supplementary examples compare retained tokens, attention maps, and predictions for region counting and shortest-route reasoning. <a class="text-link" href="assets/spatial.webp" target="_blank" rel="noopener">Open full-resolution comparison</a></figcaption>
+              </figure>
+            </details>
+          </section>
+          <section class="experiment-block" id="quantitative" tabindex="-1" aria-labelledby="quantitative-heading">
+            <div class="comparison-heading">
+              <div><h3 id="quantitative-heading">Quantitative comparison</h3><p>All pruning methods use the same Qwen3-VL-8B backbone. The unpruned model is shown as a reference.</p></div>
+              <label class="select-field" for="benchmark-ratio">Tokens pruned
+                <select id="benchmark-ratio">
+                  <option value="70">70%</option>
+                  <option value="80" selected>80%</option>
+                  <option value="90">90%</option>
+                </select>
+              </label>
+            </div>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark results table">
+              <table>
+                <caption class="sr-only" id="benchmark-caption">Accuracy and efficiency at 80% pruning and for the unpruned baseline</caption>
+                <thead><tr><th scope="col">Method</th><th scope="col">XLRS-Bench</th><th scope="col">LRS-VQA</th><th scope="col">MME-RealWorld-RS</th><th scope="col">Latency (s)</th><th scope="col">TFLOPs</th></tr></thead>
+                <tbody><tr><th scope="row">Qwen3-VL-8B <small>Unpruned</small></th><td>50.4%</td><td>32.5%</td><td>41.9%</td><td>3.2</td><td>102.3</td></tr></tbody>
+                <tbody data-budget="70" hidden>
+                  <tr><th scope="row">VisionZip</th><td>49.8%</td><td>32.1%</td><td>53.2%</td><td>2.1</td><td>64.1</td></tr>
+                  <tr><th scope="row">ZOO-Prune</th><td>49.0%</td><td>31.6%</td><td>53.7%</td><td>6.8</td><td>93.7</td></tr>
+                  <tr><th scope="row">DivPrune</th><td>48.8%</td><td>31.4%</td><td>50.9%</td><td>6.6</td><td>64.2</td></tr>
+                  <tr class="result-highlight"><th scope="row">RSPrune</th><td>50.4%</td><td>32.8%</td><td>56.9%</td><td>0.6</td><td>51.5</td></tr>
+                </tbody>
+                <tbody data-budget="80">
+                  <tr><th scope="row">VisionZip</th><td>50.4%</td><td>32.1%</td><td>51.1%</td><td>2.0</td><td>59.0</td></tr>
+                  <tr><th scope="row">ZOO-Prune</th><td>49.3%</td><td>31.6%</td><td>52.7%</td><td>4.8</td><td>100.3</td></tr>
+                  <tr><th scope="row">DivPrune</th><td>49.3%</td><td>31.4%</td><td>48.5%</td><td>4.6</td><td>59.1</td></tr>
+                  <tr class="result-highlight"><th scope="row">RSPrune</th><td>50.8%</td><td>33.7%</td><td>56.2%</td><td>0.5</td><td>45.2</td></tr>
+                </tbody>
+                <tbody data-budget="90" hidden>
+                  <tr><th scope="row">VisionZip</th><td>49.6%</td><td>31.3%</td><td>47.5%</td><td>2.0</td><td>54.0</td></tr>
+                  <tr><th scope="row">ZOO-Prune</th><td>49.6%</td><td>30.4%</td><td>50.2%</td><td>3.3</td><td>95.2</td></tr>
+                  <tr><th scope="row">DivPrune</th><td>48.8%</td><td>30.2%</td><td>48.5%</td><td>2.9</td><td>54.1</td></tr>
+                  <tr class="result-highlight"><th scope="row">RSPrune</th><td>49.8%</td><td>30.5%</td><td>55.1%</td><td>0.4</td><td>39.1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="comparison-note">Benchmark columns report average accuracy. Within each pruning ratio, RSPrune uses the least latency and compute among the methods compared. At 90%, VisionZip leads on LRS-VQA.</p>
+          </section>
+        </div>
+      </section>
+      <section class="wrap section citation-section" id="citation" tabindex="-1" aria-labelledby="citation-heading">
+        <div class="section-head"><h2 id="citation-heading">Citation</h2></div>
+        <div class="bib">
+          <button class="copy-button" type="button" hidden>Copy BibTeX</button>
+          <pre><code id="bibtex">@misc{rsprune,
   title = {{RSPrune}: Removal-Sensitivity-Guided Visual Token
            Pruning for Ultra-High-Resolution Remote Sensing {MLLMs}},
   author = {Zhao, Sihang and Jiang, Chengjie and Li, Jing and
             Zhou, Yunqi and Yan, Jiafeng and Li, Jonathan},
   howpublished = {\url{https://github.com/sihang-ok/RSPrune}}
 }</code></pre>
-        <span class="sr-only" id="copy-status" role="status"></span>
-      </div>
-    </section>
-  </main>
+          <span class="sr-only" id="copy-status" role="status"></span>
+        </div>
+      </section>
+    </main>
+  </div>
   <footer><div class="wrap footer-inner"><a class="brand" href="#top"><img src="assets/mark.svg" width="25" height="25" alt=""> RSPrune</a><a href="https://github.com/sihang-ok/RSPrune">Source code</a></div></footer>
 </body>
 </html>
