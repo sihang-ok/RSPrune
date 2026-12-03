@@ -16,46 +16,34 @@
 </p>
 
 <p align="center">
-  <sub>
-    Sihang Zhao<sup>1,*</sup> · Chengjie Jiang<sup>2,*</sup> · Jing Li<sup>1,*</sup> ·
-    Yunqi Zhou<sup>3</sup> · Jiafeng Yan<sup>4</sup> · Jonathan Li<sup>1,5,†</sup>
-  </sub>
+  Sihang Zhao<sup>1,*</sup> · Chengjie Jiang<sup>2,*</sup> · Jing Li<sup>1,*</sup> ·
+  Yunqi Zhou<sup>3</sup> · Jiafeng Yan<sup>4</sup> · Jonathan Li<sup>1,5,†</sup>
 </p>
 
 <p align="center">
-  <sub>
-    <img src="docs/assets/affiliations/east-china-normal.png" height="26" align="absmiddle" alt="">&nbsp;<sup>1</sup>&nbsp;East China Normal University ·
-    <img src="docs/assets/affiliations/tsinghua.png" height="26" align="absmiddle" alt="">&nbsp;<sup>2</sup>&nbsp;Tsinghua&nbsp;University
-  </sub>
+  <img src="docs/assets/affiliations/east-china-normal.png" height="26" align="absmiddle" alt="">&nbsp;<sup>1</sup>&nbsp;East China Normal University ·
+  <img src="docs/assets/affiliations/tsinghua.png" height="26" align="absmiddle" alt="">&nbsp;<sup>2</sup>&nbsp;Tsinghua&nbsp;University
 </p>
 
 <p align="center">
-  <sub>
-    <img src="docs/assets/affiliations/zhejiang.png" height="26" align="absmiddle" alt="">&nbsp;<sup>3</sup>&nbsp;Zhejiang&nbsp;University ·
-    <img src="docs/assets/affiliations/central-university-of-finance-and-economics.png" height="26" align="absmiddle" alt="">&nbsp;<sup>4</sup>&nbsp;Central University of Finance and Economics
-  </sub>
+  <img src="docs/assets/affiliations/zhejiang.png" height="26" align="absmiddle" alt="">&nbsp;<sup>3</sup>&nbsp;Zhejiang&nbsp;University ·
+  <img src="docs/assets/affiliations/central-university-of-finance-and-economics.png" height="26" align="absmiddle" alt="">&nbsp;<sup>4</sup>&nbsp;Central University of Finance and Economics
 </p>
 
 <p align="center">
-  <sub>
-    <img src="docs/assets/affiliations/waterloo.png" height="26" align="absmiddle" alt="">&nbsp;<sup>5</sup>&nbsp;University of Waterloo
-  </sub>
+  <img src="docs/assets/affiliations/waterloo.png" height="26" align="absmiddle" alt="">&nbsp;<sup>5</sup>&nbsp;University of Waterloo
 </p>
 
 <p align="center">
-  <sub>
-    <sup><em>* Equal contribution · † Corresponding author</em></sup>
-  </sub>
+  <sub><em>* Equal contribution · † Corresponding author</em></sub>
 </p>
 
 <p align="center">
-  <sub>
-    <a href="https://sihang-ok.github.io/RSPrune/"><img src="docs/assets/mark.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Project Page</a>
-    &emsp;&emsp;&ensp;
-    <a href="https://github.com/sihang-ok/RSPrune"><img src="docs/assets/readme/github.png" width="16" height="16" align="absmiddle" alt="">&nbsp;GitHub</a>
-    &emsp;&emsp;&ensp;
-    <img src="docs/assets/readme/arxiv.png" width="16" height="16" align="absmiddle" alt="">&nbsp;arXiv
-  </sub>
+  <a href="https://sihang-ok.github.io/RSPrune/"><img src="docs/assets/mark.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Project Page</a>
+  &emsp;&emsp;
+  <a href="https://github.com/sihang-ok/RSPrune"><img src="docs/assets/readme/github.png" width="16" height="16" align="absmiddle" alt="">&nbsp;GitHub</a>
+  &emsp;&emsp;
+  <img src="docs/assets/readme/arxiv.png" width="16" height="16" align="absmiddle" alt="">&nbsp;arXiv
 </p>
 
 ## Abstract
