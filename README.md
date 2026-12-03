@@ -3,9 +3,10 @@
 
 <p align="center">
   Sihang Zhao<sup>1,*</sup> · Chengjie Jiang<sup>2,*</sup> · Jing Li<sup>1,*</sup> ·
-  Yunqi Zhou<sup>3</sup> · Jiafeng Yan<sup>3</sup> · Jonathan Li<sup>1,4,†</sup><br>
+  Yunqi Zhou<sup>3</sup> · Jiafeng Yan<sup>4</sup> · Jonathan Li<sup>1,5,†</sup><br>
   <sup>1</sup> East China Normal University · <sup>2</sup> Tsinghua University<br>
-  <sup>3</sup> Central University of Finance and Economics · <sup>4</sup> University of Waterloo<br>
+  <sup>3</sup> Zhejiang University · <sup>4</sup> Central University of Finance and Economics ·
+  <sup>5</sup> University of Waterloo<br>
   <em>* Equal contribution · † Corresponding author</em>
 </p>
 
