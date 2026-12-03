@@ -4,13 +4,15 @@
 <p align="center">
   Sihang Zhao<sup>1,*</sup> · Chengjie Jiang<sup>2,*</sup> · Jing Li<sup>1,*</sup> ·
   Yunqi Zhou<sup>3</sup> · Jiafeng Yan<sup>4</sup> · Jonathan Li<sup>1,5,†</sup><br>
-  <sup>1</sup> East China Normal University · <sup>2</sup> Tsinghua University<br>
-  <sup>3</sup> Zhejiang University · <sup>4</sup> Central University of Finance and Economics ·
-  <sup>5</sup> University of Waterloo<br>
+  <img src="docs/assets/affiliations/east-china-normal.png" height="34" align="middle" alt="">&nbsp;<sup>1</sup>&nbsp;East China Normal University ·
+  <img src="docs/assets/affiliations/tsinghua.png" height="34" align="middle" alt="">&nbsp;<sup>2</sup>&nbsp;Tsinghua&nbsp;University<br>
+  <img src="docs/assets/affiliations/zhejiang.png" height="34" align="middle" alt="">&nbsp;<sup>3</sup>&nbsp;Zhejiang&nbsp;University ·
+  <img src="docs/assets/affiliations/central-university-of-finance-and-economics.png" height="34" align="middle" alt="">&nbsp;<sup>4</sup>&nbsp;Central University of Finance and Economics<br>
+  <img src="docs/assets/affiliations/waterloo.png" height="34" align="middle" alt="">&nbsp;<sup>5</sup>&nbsp;University of Waterloo<br>
   <em>* Equal contribution · † Corresponding author</em>
 </p>
 
-[Project page](https://sihang-ok.github.io/RSPrune/) · [Abstract](#abstract) · [Installation](#installation) · [Demo](#demo) · [Evaluation](#evaluation) · [Citation](#citation)
+[Project Page](https://sihang-ok.github.io/RSPrune/) · [GitHub](https://github.com/sihang-ok/RSPrune) · Arxiv
 
 ## Abstract
 
