@@ -1,35 +1,61 @@
-<h1 align="center">RSPrune</h1>
-<p align="center"><strong>Removal-Sensitivity-Guided Visual Token Pruning for Ultra-High-Resolution Remote Sensing MLLMs</strong></p>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/wordmark-dark.png 3x">
+    <img src="docs/assets/readme/wordmark-light.png" width="212" alt="RSPrune">
+  </picture>
+</h1>
 
 <p align="center">
-  Sihang Zhao<sup>1,*</sup> · Chengjie Jiang<sup>2,*</sup> · Jing Li<sup>1,*</sup> ·
-  Yunqi Zhou<sup>3</sup> · Jiafeng Yan<sup>4</sup> · Jonathan Li<sup>1,5,†</sup>
+  <picture>
+    <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/paper-title-compact-dark.png 3x">
+    <source media="(max-width: 540px)" srcset="docs/assets/readme/paper-title-compact-light.png 3x">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/paper-title-dark.png 3x">
+    <source srcset="docs/assets/readme/paper-title-light.png 3x">
+    <img src="docs/assets/readme/paper-title-light.png" alt="Removal-Sensitivity-Guided Visual Token Pruning for Ultra-High-Resolution Remote Sensing MLLMs">
+  </picture>
 </p>
 
 <p align="center">
-  <img src="docs/assets/affiliations/east-china-normal.png" height="34" align="middle" alt="">&nbsp;<sup>1</sup>&nbsp;East China Normal University ·
-  <img src="docs/assets/affiliations/tsinghua.png" height="34" align="middle" alt="">&nbsp;<sup>2</sup>&nbsp;Tsinghua&nbsp;University
+  <sub>
+    Sihang Zhao<sup>1,*</sup> · Chengjie Jiang<sup>2,*</sup> · Jing Li<sup>1,*</sup> ·
+    Yunqi Zhou<sup>3</sup> · Jiafeng Yan<sup>4</sup> · Jonathan Li<sup>1,5,†</sup>
+  </sub>
 </p>
 
 <p align="center">
-  <img src="docs/assets/affiliations/zhejiang.png" height="34" align="middle" alt="">&nbsp;<sup>3</sup>&nbsp;Zhejiang&nbsp;University ·
-  <img src="docs/assets/affiliations/central-university-of-finance-and-economics.png" height="34" align="middle" alt="">&nbsp;<sup>4</sup>&nbsp;Central University of Finance and Economics
+  <sub>
+    <img src="docs/assets/affiliations/east-china-normal.png" height="26" align="absmiddle" alt="">&nbsp;<sup>1</sup>&nbsp;East China Normal University ·
+    <img src="docs/assets/affiliations/tsinghua.png" height="26" align="absmiddle" alt="">&nbsp;<sup>2</sup>&nbsp;Tsinghua&nbsp;University
+  </sub>
 </p>
 
 <p align="center">
-  <img src="docs/assets/affiliations/waterloo.png" height="34" align="middle" alt="">&nbsp;<sup>5</sup>&nbsp;University of Waterloo
+  <sub>
+    <img src="docs/assets/affiliations/zhejiang.png" height="26" align="absmiddle" alt="">&nbsp;<sup>3</sup>&nbsp;Zhejiang&nbsp;University ·
+    <img src="docs/assets/affiliations/central-university-of-finance-and-economics.png" height="26" align="absmiddle" alt="">&nbsp;<sup>4</sup>&nbsp;Central University of Finance and Economics
+  </sub>
 </p>
 
 <p align="center">
-  <em>* Equal contribution · † Corresponding author</em>
+  <sub>
+    <img src="docs/assets/affiliations/waterloo.png" height="26" align="absmiddle" alt="">&nbsp;<sup>5</sup>&nbsp;University of Waterloo
+  </sub>
 </p>
 
 <p align="center">
-  <a href="https://sihang-ok.github.io/RSPrune/"><img src="docs/assets/mark.svg" width="18" height="18" align="absmiddle" alt="">&nbsp;Project Page</a>
-  &emsp;&emsp;
-  <a href="https://github.com/sihang-ok/RSPrune"><img src="docs/assets/readme/github.png" width="18" height="18" align="absmiddle" alt="">&nbsp;GitHub</a>
-  &emsp;&emsp;
-  <img src="docs/assets/readme/arxiv.png" width="18" height="18" align="absmiddle" alt="">&nbsp;arXiv
+  <sub>
+    <sup><em>* Equal contribution · † Corresponding author</em></sup>
+  </sub>
+</p>
+
+<p align="center">
+  <sub>
+    <a href="https://sihang-ok.github.io/RSPrune/"><img src="docs/assets/mark.svg" width="16" height="16" align="absmiddle" alt="">&nbsp;Project Page</a>
+    &emsp;&emsp;&ensp;
+    <a href="https://github.com/sihang-ok/RSPrune"><img src="docs/assets/readme/github.png" width="16" height="16" align="absmiddle" alt="">&nbsp;GitHub</a>
+    &emsp;&emsp;&ensp;
+    <img src="docs/assets/readme/arxiv.png" width="16" height="16" align="absmiddle" alt="">&nbsp;arXiv
+  </sub>
 </p>
 
 ## Abstract
