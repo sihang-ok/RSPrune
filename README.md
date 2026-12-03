@@ -25,11 +25,11 @@
 </p>
 
 <p align="center">
-  <a href="https://sihang-ok.github.io/RSPrune/"><img src="docs/assets/mark.svg" width="18" height="18" align="middle" alt="">&nbsp;Project Page</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/sihang-ok/RSPrune"><img src="docs/assets/readme/github.png" width="18" height="18" align="middle" alt="">&nbsp;GitHub</a>
-  &nbsp;·&nbsp;
-  <img src="docs/assets/readme/paper.png" width="18" height="18" align="middle" alt="">&nbsp;Arxiv
+  <a href="https://sihang-ok.github.io/RSPrune/"><img src="docs/assets/mark.svg" width="18" height="18" align="absmiddle" alt="">&nbsp;Project Page</a>
+  &emsp;&emsp;
+  <a href="https://github.com/sihang-ok/RSPrune"><img src="docs/assets/readme/github.png" width="18" height="18" align="absmiddle" alt="">&nbsp;GitHub</a>
+  &emsp;&emsp;
+  <img src="docs/assets/readme/arxiv.png" width="18" height="18" align="absmiddle" alt="">&nbsp;arXiv
 </p>
 
 ## Abstract
