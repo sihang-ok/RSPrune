@@ -250,6 +250,96 @@ evidenceView.addEventListener('change', () => {
 });
 updateEvidenceView();
 
+const showcase = document.querySelector('.animated-showcase');
+if (showcase) {
+  const examples = [
+    { file: 'showcase', title: 'Lake counting', description: 'Visual evidence for counting lakes inside the marked region.', height: 1131 },
+    { file: 'showcase1', title: 'Factory counting', description: 'Visual evidence for counting factories inside the marked region.', height: 1131 },
+    { file: 'showcase2', title: 'Land-use recognition', description: 'Visual evidence for identifying the land-use types present in the scene.', height: 1131 },
+    { file: 'showcase4', title: 'Urban planning', description: 'Visual evidence for assessing green space and the need for an additional park.', height: 1324 },
+    { file: 'showcase5', title: 'Marked-region recognition', description: 'Visual evidence for identifying the land type inside the marked region.', height: 1131 },
+    { file: 'showcase7', title: 'Lake counting', description: 'Another scene comparing the original image, selected tokens, and attention for lake counting.', height: 1131 },
+    { file: 'showcase9', title: 'Factory counting', description: 'Another scene comparing the original image, selected tokens, and attention for factory counting.', height: 1131 },
+  ];
+  const image = document.getElementById('showcase-image');
+  const heading = document.getElementById('showcase-heading');
+  const description = document.getElementById('showcase-description');
+  const original = document.getElementById('showcase-original');
+  const status = document.getElementById('showcase-status');
+  const pages = showcase.querySelector('.showcase-pages');
+  const pageButtons = Array.from(pages.querySelectorAll('[data-showcase-page]'));
+  const previous = pages.querySelector('[data-showcase-step="-1"]');
+  const next = pages.querySelector('[data-showcase-step="1"]');
+  const playback = document.getElementById('showcase-playback');
+  let index = 0;
+  let animated = !reducedMotion.matches;
+
+  function renderShowcase() {
+    const example = examples[index];
+    const path = 'assets/qualitative/' + example.file;
+    const source = path + (animated ? '.gif' : '-still.webp');
+    heading.textContent = example.title;
+    description.textContent = example.description;
+    image.alt = (animated ? 'Animated' : 'Still-frame') + ' RSPrune example: '
+      + example.description + ' Includes the original image, selected visual tokens, LLM attention, and model prediction.';
+    const enlarge = showcase.querySelector('.figure-zoom');
+    if (enlarge) enlarge.setAttribute('aria-label', 'Enlarge ' + image.alt);
+    image.width = 1920;
+    image.height = example.height;
+    if (image.getAttribute('src') !== source) image.src = source;
+    original.href = path + '.gif';
+    previous.disabled = index === 0;
+    next.disabled = index === examples.length - 1;
+    pageButtons.forEach((button, number) => {
+      if (number === index) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    });
+    playback.textContent = animated ? 'Show still frame' : 'Play animation';
+    status.textContent = 'Example ' + (index + 1) + ' of ' + examples.length;
+  }
+
+  function selectExample(number, focusPage = false) {
+    index = Math.max(0, Math.min(examples.length - 1, number));
+    renderShowcase();
+    if (focusPage) pageButtons[index].focus();
+  }
+
+  pages.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button || button.disabled) return;
+    if (button.hasAttribute('data-showcase-page')) selectExample(Number(button.dataset.showcasePage));
+    else selectExample(index + Number(button.dataset.showcaseStep));
+  });
+  pages.addEventListener('keydown', (event) => {
+    const destination = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: examples.length - 1 }[event.key];
+    if (destination === undefined) return;
+    event.preventDefault();
+    selectExample(destination, true);
+  });
+  playback.addEventListener('click', () => {
+    animated = !animated;
+    renderShowcase();
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
+      animated = false;
+      renderShowcase();
+    }
+  });
+  image.addEventListener('error', () => {
+    if (animated) {
+      animated = false;
+      renderShowcase();
+      status.textContent += ' · Showing the still frame.';
+    } else {
+      status.textContent = 'This preview could not load. Use Open original GIF to view the example.';
+    }
+  });
+  pages.hidden = false;
+  playback.hidden = false;
+  renderShowcase();
+}
+
 const figureDialog = document.querySelector('.figure-dialog');
 if (figureDialog.showModal) {
   const previewImage = figureDialog.querySelector('img');

@@ -256,7 +256,25 @@ section[tabindex="-1"]:focus-visible .section-head h2::after { background: var(-
 .matrix-legend span { display: inline-flex; gap: .4rem; align-items: center; }
 .matrix-legend i { width: .8rem; height: .8rem; border: 1px solid #a8bed8; border-radius: .2rem; }
 .experiment-block + .experiment-block { margin-top: 1.9rem; padding-top: 1.85rem; border-top: 1px solid var(--line); }
+.qualitative-section-head p { max-width: 42rem; margin: .65rem auto 0; color: var(--muted); }
+.animated-showcase { margin-bottom: 2rem; padding-bottom: 1.8rem; border-bottom: 1px solid var(--line); }
+.showcase-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
+.showcase-heading .section-label { margin-bottom: .15rem; }
+.showcase-heading h4 { margin: 0; font-size: 1.15rem; line-height: 1.35; font-weight: 550; }
+.showcase-playback { min-height: 2.5rem; padding: .4rem .85rem; font-size: .875rem; flex: none; }
+.showcase-canvas { display: grid; align-items: center; aspect-ratio: 1920 / 1324; border: 1px solid var(--line); background: var(--paper); }
+.showcase-canvas img { width: 100%; height: 100%; object-fit: contain; }
+.showcase-pagination { display: flex; flex-direction: column; align-items: center; gap: .55rem; margin-top: 1.15rem; }
+.showcase-pages { display: flex; justify-content: center; align-items: center; gap: .35rem; }
+.showcase-pages button { display: inline-grid; place-items: center; min-width: 2.4rem; min-height: 2.65rem; padding: .35rem .55rem; border: 1px solid #c5d6ec; border-radius: .45rem; background: #fff; color: var(--accent-dark); font-size: .94rem; }
+.showcase-pages button:hover:not(:disabled) { border-color: var(--accent); background: #edf5fe; }
+.showcase-pages button[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.showcase-pages button[aria-current="page"]:hover { background: var(--accent-dark); color: #fff; }
+.showcase-pages button:disabled { opacity: .38; cursor: default; }
+.showcase-pages [data-showcase-step] { font-size: 1.45rem; line-height: 1; }
+.showcase-status { color: var(--muted); font-size: .88rem; }
 .comparison-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.15rem; margin-bottom: 1rem; }
+.comparison-heading h4 { font-size: 1.18rem; line-height: 1.3; font-weight: 550; }
 .comparison-heading p, .comparison-note { color: var(--muted); margin-top: .5rem; }
 .comparison-note { margin-top: 1rem; }
 .segmented-control { border: 0; padding: 0; margin: 0; min-width: 0; flex: none; }
@@ -296,8 +314,7 @@ tbody tr { border-top: 1px solid var(--line); }
 tbody small { display: block; font-weight: 500; color: var(--muted); }
 .result-highlight { background: #e5f2ff; color: #183d69; font-weight: 600; }
 .supplementary-results { margin-top: 1.7rem; border-top: 1px solid var(--line); }
-.supplementary-results summary { padding-block: .9rem; cursor: pointer; color: #204e81; font-weight: 680; }
-.supplementary-results[open] > summary { margin-bottom: .5rem; }
+.supplementary-results > h4 { padding-top: 1.2rem; margin: 0 0 1rem; color: var(--ink); font-size: 1.15rem; font-weight: 550; }
 .copy-button {
   margin-bottom: .35rem; border: 1px solid #cad9eb; border-radius: .32rem;
   padding: .46rem .75rem; font-size: .9rem; color: var(--accent-dark); background: white;
@@ -350,9 +367,17 @@ html:has(.figure-dialog[open]) { overflow: hidden; }
   .figure-canvas { overflow-x: auto; overscroll-behavior-x: contain; }
   .figure-canvas img { min-width: 40rem; }
   .pilot-figure .figure-canvas img { min-width: 32rem; }
+  .showcase-canvas { display: block; aspect-ratio: auto; }
+  .showcase-canvas img { height: auto; aspect-ratio: 1920 / 1324; }
+  .showcase-heading { align-items: flex-start; }
+
   .figure-hint { display: block; margin-top: .45rem; font-size: .875rem; color: var(--muted); }
 }
 @media (max-width: 440px) {
+  .showcase-pages { gap: .15rem; }
+  .showcase-pages button { min-width: 1.8rem; min-height: 2.75rem; padding: .3rem; }
+  .showcase-pages [data-showcase-step] { min-width: 2rem; }
+
   .hero-actions { gap: .38rem; }
   .button { padding-inline: .65rem; font-size: .9rem; }
   .metrics dt { font-size: .875rem; }
