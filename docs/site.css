@@ -176,7 +176,7 @@ h1 strong {
 .authors sup { font-size: .68em; padding-left: .16em; line-height: 0; }
 .affiliations { max-width: 53rem; gap: .05rem 1rem; margin-top: .5rem; font-size: .875rem; }
 .credit { margin-top: .3rem; gap: .08rem 1rem; color: var(--muted); font-size: .88rem; }
-.hero-actions { gap: .55rem; margin-top: 1.15rem; }
+.hero-actions { gap: .75rem; margin-top: 1.15rem; }
 .button {
   display: inline-flex; justify-content: center; align-items: center; min-height: 2.75rem;
   border: 1px solid #bacde6; padding: .53rem 1.1rem; border-radius: 2rem;
@@ -185,6 +185,9 @@ h1 strong {
 .button:hover { border-color: var(--accent); background: #e8f1fe; }
 .button-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .button-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.hero-resource { gap: .55rem; min-width: 8.5rem; padding: .65rem 1.2rem; background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.hero-resource:hover { background: #09264e; border-color: #09264e; }
+.hero-resource img { width: 1.375rem; height: 1.375rem; object-fit: contain; filter: brightness(0) invert(1); }
 .benchmark-band { max-width: 37rem; margin: 1.5rem auto 0; padding-top: .4rem; }
 .benchmark-context { color: var(--muted); font-size: .88rem; margin-bottom: .65rem; }
 .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
