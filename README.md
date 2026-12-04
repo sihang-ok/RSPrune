@@ -43,7 +43,7 @@
   &emsp;&emsp;
   <a href="https://github.com/sihang-ok/RSPrune"><img src="docs/assets/readme/github.png" width="16" height="16" align="absmiddle" alt="">&nbsp;GitHub</a>
   &emsp;&emsp;
-  <a href="https://arxiv.org/abs/2612.06109"><img src="docs/assets/readme/arxiv.png" width="16" height="16" align="absmiddle" alt="">&nbsp;arXiv
+  <a href="https://arxiv.org/abs/2612.06109"><img src="docs/assets/readme/arxiv.png" width="16" height="16" align="absmiddle" alt="">&nbsp;arXiv</a>
 </p>
 
 ## Abstract
@@ -122,11 +122,15 @@ Run `python -m rsprune.reporting --help` for options to aggregate completed benc
 ## Citation
 
 ```bibtex
-@misc{rsprune,
+@misc{zhao2026rspruneremovalsensitivityguidedvisualtoken,
   title = {{RSPrune}: Removal-Sensitivity-Guided Visual Token Pruning for
            Ultra-High-Resolution Remote Sensing {MLLMs}},
-  author = {Zhao, Sihang and Jiang, Chengjie and Li, Jing and Zhou, Yunqi
-            and Yan, Jiafeng and Li, Jonathan},
-  howpublished = {\url{https://github.com/sihang-ok/RSPrune}}
+  author = {Sihang Zhao and Chengjie Jiang and Jing Li and Yunqi Zhou
+            and Jiafeng Yan and Jonathan Li},
+  year = {2026},
+  eprint = {2612.06109},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.06109}
 }
 ```
