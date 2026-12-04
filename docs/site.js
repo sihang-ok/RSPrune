@@ -258,8 +258,6 @@ if (showcase) {
     { file: 'showcase2', title: 'Land-use recognition', description: 'Visual evidence for identifying the land-use types present in the scene.', height: 1131 },
     { file: 'showcase4', title: 'Urban planning', description: 'Visual evidence for assessing green space and the need for an additional park.', height: 1324 },
     { file: 'showcase5', title: 'Marked-region recognition', description: 'Visual evidence for identifying the land type inside the marked region.', height: 1131 },
-    { file: 'showcase7', title: 'Lake counting', description: 'Another scene comparing the original image, selected tokens, and attention for lake counting.', height: 1131 },
-    { file: 'showcase9', title: 'Factory counting', description: 'Another scene comparing the original image, selected tokens, and attention for factory counting.', height: 1131 },
   ];
   const image = document.getElementById('showcase-image');
   const heading = document.getElementById('showcase-heading');
