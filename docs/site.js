@@ -187,26 +187,43 @@ function animateComparison(element) {
 }
 
 const baseline = document.getElementById('baseline-method');
-const baselineHeading = document.getElementById('baseline-heading');
+const baselineNames = document.querySelectorAll('[data-baseline-name]');
+const maskRatios = [70, 80, 90];
+const maskCaption = document.getElementById('mask-caption');
+const predictions = {
+  visionzip: { 70: 'A', 80: 'A', 90: 'B' },
+  'zoo-prune': { 70: 'A', 80: 'B', 90: 'B' },
+  divprune: { 70: 'B', 80: 'B', 90: 'B' },
+};
 const baselineImages = [
-  { kind: 'tokens', description: 'retained visual tokens' },
-  { kind: 'attention', description: 'attention map' },
-].map(({ kind, description }) => ({
-  kind,
-  description,
-  image: document.getElementById('baseline-' + kind),
-  link: document.getElementById('baseline-' + kind + '-link'),
-}));
+  ...maskRatios.map((ratio) => ({
+    ratio,
+    image: document.getElementById('baseline-mask-' + ratio),
+    link: document.getElementById('baseline-mask-' + ratio + '-link'),
+  })),
+  { image: document.getElementById('baseline-attention'), link: document.getElementById('baseline-attention-link') },
+];
 
 function updateBaseline() {
   const selected = baseline.querySelector('input:checked');
   const name = selected.nextElementSibling.textContent;
-  baselineHeading.textContent = name;
-  for (const { kind, description, image, link } of baselineImages) {
-    const path = 'assets/' + selected.value + '-' + kind + '.webp';
+  baselineNames.forEach((element) => { element.textContent = name; });
+  maskCaption.textContent = name + ' and RSPrune masks and predictions at 70%, 80%, and 90% pruning';
+  for (const { ratio, image, link } of baselineImages) {
+    const path = ratio
+      ? 'assets/masks/' + selected.value + '-' + ratio + '.webp'
+      : 'assets/' + selected.value + '-attention.webp';
     image.src = path;
-    image.alt = name + ' ' + description + ' at 90% pruning.';
+    image.alt = ratio
+      ? name + ' pruning mask at ' + ratio + '% pruning, with the queried region marked in red.'
+      : name + ' reference attention map for the urban scene.';
     link.href = path;
+    if (ratio) {
+      const answer = predictions[selected.value][ratio];
+      const caption = document.querySelector('[data-baseline-answer="' + ratio + '"]');
+      caption.textContent = 'Answer ' + answer + (answer === 'A' ? ' · Correct' : ' · Incorrect');
+      caption.classList.toggle('is-correct', answer === 'A');
+    }
   }
 }
 
@@ -246,7 +263,7 @@ function updateEvidenceView() {
 
 evidenceView.addEventListener('change', () => {
   updateEvidenceView();
-  animateComparison(document.querySelector('.comparison-grid'));
+  animateComparison(document.querySelector('[data-evidence]:not([hidden])'));
 });
 updateEvidenceView();
 
