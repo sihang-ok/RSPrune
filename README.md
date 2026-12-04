@@ -68,6 +68,14 @@ This repository includes CUDA inference and evaluation for RSPrune and the unpru
   <a href="docs/assets/method.webp"><img src="docs/assets/method.webp" width="920" alt="RSPrune workflow showing semantic relevance, query-conditioned removal sensitivity, and spatial evidence coverage."></a>
 </p>
 
+## Qualitative example
+
+<p align="center">
+  <a href="docs/assets/qualitative/showcase1.gif"><img src="docs/assets/qualitative/showcase1.gif" width="920" alt="RSPrune factory-counting example at 90% pruning, showing the original image, retained visual tokens, LLM attention, and prediction."></a><br>
+  <em>Factory counting at 90% pruning: original image, retained visual tokens, LLM attention, and prediction.</em><br>
+  <a href="https://sihang-ok.github.io/RSPrune/#qualitative">More qualitative examples</a>
+</p>
+
 ## Installation
 
 Use Linux, Python 3.11, and an NVIDIA GPU. The commands below use the CUDA 12.6 PyTorch wheels from the recorded experimental setup.
