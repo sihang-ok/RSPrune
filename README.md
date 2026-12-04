@@ -43,7 +43,7 @@
   &emsp;&emsp;
   <a href="https://github.com/sihang-ok/RSPrune"><img src="docs/assets/readme/github.png" width="16" height="16" align="absmiddle" alt="">&nbsp;GitHub</a>
   &emsp;&emsp;
-  <img src="docs/assets/readme/arxiv.png" width="16" height="16" align="absmiddle" alt="">&nbsp;arXiv
+  <img href="https://arxiv.org/abs/2612.06109"><img src="docs/assets/readme/arxiv.png" width="16" height="16" align="absmiddle" alt="">&nbsp;arXiv
 </p>
 
 ## Abstract
