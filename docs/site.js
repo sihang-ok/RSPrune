@@ -270,13 +270,13 @@ updateEvidenceView();
 const showcase = document.querySelector('.animated-showcase');
 if (showcase) {
   const examples = [
-    { file: 'showcase', description: 'Visual evidence for counting lakes inside the marked region.', height: 1131 },
-    { file: 'showcase1', description: 'Visual evidence for counting factories inside the marked region.', height: 1131 },
-    { file: 'showcase2', description: 'Visual evidence for identifying the land-use types present in the scene.', height: 1131 },
-    { file: 'showcase4', description: 'Visual evidence for assessing green space and the need for an additional park.', height: 1324 },
-    { file: 'showcase5', description: 'Visual evidence for identifying the land type inside the marked region.', height: 1131 },
-  ];
-  const image = document.getElementById('showcase-image');
+    { file: 'showcase', description: 'Visual evidence for counting cars in the image.', height: 1131 },
+    { file: 'showcase0', description: 'Visual evidence for counting factories inside the marked region.', height: 1131 },
+    { file: 'showcase1', description: 'Visual evidence for counting lakes inside the marked region.', height: 1131 },
+    { file: 'showcase2', description: 'Visual evidence for identifying land-use types.', height: 1131 },
+    { file: 'showcase4', description: 'Visual evidence for assessing the need for an additional park.', height: 1324 },
+    { file: 'showcase5', description: 'Visual evidence for recognizing the color of the specified object.', height: 1174 },
+  ];  const image = document.getElementById('showcase-image');
   const description = document.getElementById('showcase-description');
   const original = document.getElementById('showcase-original');
   const status = document.getElementById('showcase-status');
@@ -291,7 +291,7 @@ if (showcase) {
   function renderShowcase() {
     const example = examples[index];
     const path = 'assets/qualitative/' + example.file;
-    const source = path + (animated ? '.gif' : '-still.webp');
+    const source = path + (animated ? '.gif' : '-still.webp') + '?v=20261206';
     description.textContent = example.description;
     image.alt = (animated ? 'Animated' : 'Still-frame') + ' RSPrune example: '
       + example.description + ' Includes the original image, selected visual tokens, LLM attention, and model prediction.';
@@ -300,7 +300,7 @@ if (showcase) {
     image.width = 1920;
     image.height = example.height;
     if (image.getAttribute('src') !== source) image.src = source;
-    original.href = path + '.gif';
+    original.href = path + '.gif?v=20261206';
     previous.disabled = index === 0;
     next.disabled = index === examples.length - 1;
     pageButtons.forEach((button, number) => {

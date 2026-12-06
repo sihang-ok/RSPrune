@@ -71,7 +71,7 @@ This repository includes CUDA inference and evaluation for RSPrune and the unpru
 ## Qualitative example
 
 <p align="center">
-  <a href="docs/assets/qualitative/showcase1.gif"><img src="docs/assets/qualitative/showcase1.gif" width="920" alt="RSPrune factory-counting example at 90% pruning, showing the original image, retained visual tokens, LLM attention, and prediction."></a><br>
+  <a href="docs/assets/qualitative/showcase0.gif"><img src="docs/assets/qualitative/showcase0.gif" width="920" alt="RSPrune factory-counting example at 90% pruning, showing the original image, retained visual tokens, LLM attention, and prediction."></a><br>
   <em>Factory counting at 90% pruning: original image, retained visual tokens, LLM attention, and prediction.</em><br>
   <a href="https://sihang-ok.github.io/RSPrune/#qualitative">More qualitative examples</a>
 </p>
