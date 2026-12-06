@@ -270,13 +270,13 @@ updateEvidenceView();
 const showcase = document.querySelector('.animated-showcase');
 if (showcase) {
   const examples = [
-    { file: 'showcase', description: 'Visual evidence for counting cars in the image.', height: 1131 },
     { file: 'showcase0', description: 'Visual evidence for counting factories inside the marked region.', height: 1131 },
     { file: 'showcase1', description: 'Visual evidence for counting lakes inside the marked region.', height: 1131 },
     { file: 'showcase2', description: 'Visual evidence for identifying land-use types.', height: 1131 },
     { file: 'showcase4', description: 'Visual evidence for assessing the need for an additional park.', height: 1324 },
     { file: 'showcase5', description: 'Visual evidence for recognizing the color of the specified object.', height: 1174 },
-  ];  const image = document.getElementById('showcase-image');
+  ];
+  const image = document.getElementById('showcase-image');
   const description = document.getElementById('showcase-description');
   const original = document.getElementById('showcase-original');
   const status = document.getElementById('showcase-status');
